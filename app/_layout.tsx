@@ -1,39 +1,52 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { View ,Text, Image,SafeAreaView} from "react-native";
+import '../global.css'
 import * as SplashScreen from 'expo-splash-screen';
-import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
-import 'react-native-reanimated';
+import { useEffect, useState } from "react";
+import { router, Slot } from "expo-router";
+import {Provider, useSelector} from 'react-redux'
+import {RootState, userStore} from '../redux/store/store'
+import AuthNavigation from "@/components/AuthNavigation";
+// Keep the splash screen visible while 
+// we fetch resources
 
-import { useColorScheme } from '@/hooks/useColorScheme';
 
-// Prevent the splash screen from auto-hiding before asset loading is complete.
-SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
-
-  useEffect(() => {
-    if (loaded) {
-      SplashScreen.hideAsync();
+ 
+  const [isSplashScreenVisible,setSplashScreenVisible]=useState(true)
+  useEffect(()=>{
+    const showSplashScreen=async()=>{
+      await SplashScreen.preventAutoHideAsync()
+      
+      setTimeout(async()=>{
+        setSplashScreenVisible(false)
+        await SplashScreen.hideAsync()
+        
+         
+      },3000)
     }
-  }, [loaded]);
+    showSplashScreen()
+    
+  },[])
 
-  if (!loaded) {
-    return null;
+  if (isSplashScreenVisible) {
+    // Render the splash screen manually
+    return (
+      <SafeAreaView className="flex-1 justify-center items-center">
+        <Image className="w-full h-full"
+          source={require("../assets/images/lifestyle_erp_splashImage.png")}
+          resizeMode="center"
+          
+        />
+      </SafeAreaView>
+    );
   }
-
+   
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Provider store={userStore}>  
+      <AuthNavigation/>
+    </Provider>
   );
 }
+
+
