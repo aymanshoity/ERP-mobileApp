@@ -4,8 +4,11 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from "react";
 import { router, Slot } from "expo-router";
 import {Provider, useSelector} from 'react-redux'
-import {RootState, userStore} from '../redux/store/store'
+import {persistor, RootState, userStore} from '../redux/store/store'
 import AuthNavigation from "@/components/AuthNavigation";
+import { PersistGate } from "redux-persist/integration/react";
+import { ActivityIndicator } from "react-native";
+import { PaperProvider } from 'react-native-paper';
 // Keep the splash screen visible while 
 // we fetch resources
 
@@ -44,7 +47,13 @@ export default function RootLayout() {
    
   return (
     <Provider store={userStore}>  
-      <AuthNavigation/>
+    <PersistGate loading={<ActivityIndicator size="large" color="#0000ff" />} persistor={persistor}>
+    <PaperProvider>
+    <AuthNavigation/>
+    </PaperProvider>
+   
+    </PersistGate>
+     
     </Provider>
   );
 }

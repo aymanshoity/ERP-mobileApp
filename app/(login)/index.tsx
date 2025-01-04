@@ -1,6 +1,6 @@
 import { View, Text, Image, TouchableOpacity, TextInput, Button, Platform, StyleSheet, ScrollView, KeyboardAvoidingView, Alert } from 'react-native'
 import React from 'react'
-import Feather from 'react-native-vector-icons/Feather';
+import { Feather } from '@expo/vector-icons';
 import { useForm, Controller } from 'react-hook-form';
 import { signIn } from '@/actions/authActions';
 import { useDispatch } from 'react-redux';
@@ -20,9 +20,12 @@ const LoginPage = () => {
     signIn(data)
    .then(result=>{
       console.log(result)
-      dispatch(login(result))
-      Alert.alert('token put in the store.');
-      router.push({pathname:'/(dashboard)'})
+      if(result !== false){
+        dispatch(login(result))
+        Alert.alert('token put in the store.');
+        router.push({pathname:'/(dashboard)'})
+      }
+      
    })
   };
 
@@ -56,7 +59,7 @@ const LoginPage = () => {
                     <TextInput
                       // keyboardType='email-address'
                       placeholder='Enter your email'
-                      className='bg-white w-full rounded-sm'
+                      className='bg-white w-full p-2 rounded-sm'
                       onChangeText={onChange}
                       onBlur={onBlur}
                       value={value}
@@ -87,7 +90,7 @@ const LoginPage = () => {
                   render={({ field: { onChange, onBlur, value } }) => (
                     <View className='flex flex-row items-center'>
                       <TextInput
-                        className='bg-white flex-1 rounded-sm'
+                        className='bg-white p-2 flex-1 rounded-sm'
                         placeholder='Enter your password'
                         keyboardType='default'
                         secureTextEntry={!isPasswordVisible}
@@ -112,7 +115,7 @@ const LoginPage = () => {
             </View>
 
 
-            <TouchableOpacity>
+            <TouchableOpacity className='mb-8'>
               <Button color="#dc2626"
                 title="Login"
                 onPress={handleSubmit(onSubmit)}
