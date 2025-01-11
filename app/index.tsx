@@ -9,7 +9,7 @@ const WelcomePage = () => {
   
  
   return (
-    <View className="flex-1 justify-center items-center">
+    <View className="flex-1 justify-center items-center bg-[#fafafa]">
      
     </View>
   )

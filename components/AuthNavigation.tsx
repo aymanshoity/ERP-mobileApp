@@ -9,7 +9,7 @@ const AuthNavigation = () => {
    const token=useSelector((state:RootState)=>state?.userInfo?.token)
    
    // console.log(user?.user)
-   console.log(token)
+   // console.log(token)
   
    useEffect(()=>{
       if(token===undefined) router.push({pathname:'/(login)'})

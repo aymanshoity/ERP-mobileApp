@@ -30,7 +30,8 @@
         {
           "image": "./assets/images/lifestyle_erp_splashImage.png",
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "#ffffff",
+          
         }
       ]
     ],

@@ -1,3 +1,9 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+
+.visa_card{
+   background: rgb(35,7,77);
+background: linear-gradient(131deg, rgba(35,7,77,1) 23%, rgba(133,51,62,1) 73%, rgba(204,83,51,1) 100%);
+}

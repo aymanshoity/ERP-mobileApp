@@ -16,10 +16,10 @@ const LoginPage = () => {
   const dispatch=useDispatch()
   const { handleSubmit, control, reset, formState: { errors } } = useForm<FormData>()
   const onSubmit = (data: FormData) => {
-    console.log(data);
+    // console.log(data);
     signIn(data)
    .then(result=>{
-      console.log(result)
+      // console.log(result)
       if(result !== false){
         dispatch(login(result))
         Alert.alert('token put in the store.');

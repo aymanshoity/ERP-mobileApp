@@ -35,7 +35,7 @@ export default function RootLayout() {
   if (isSplashScreenVisible) {
     // Render the splash screen manually
     return (
-      <SafeAreaView className="flex-1 justify-center items-center">
+      <SafeAreaView className="flex-1 justify-center items-center bg-[#fafafa]">
         <Image className="w-full h-full"
           source={require("../assets/images/lifestyle_erp_splashImage.png")}
           resizeMode="center"
