@@ -14,7 +14,7 @@ const AppBar= ({navigation}:any) => {
      
          
          <Appbar.Header className='bg-[#fafafa] mx-5 z-10'>
-            <TouchableOpacity onPress={()=>navigation.openDrawer()}>
+            <TouchableOpacity >
                <Avatar.Image size={36} source={require('../assets/images/chuppu.jpg')} />
             </TouchableOpacity>
 

@@ -1,42 +1,80 @@
-import { View, Text } from 'react-native'
-import React from 'react'
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import Dashboard from '../app/(dashboard)/index'
-import DashboardDrawer from '../components/AppNavigator'
-import POS from '../app/(dashboard)/(pos)/index'
-import BarcodeScan from '../app/(dashboard)/(barcode_scan)/index'
+import { View, Text } from 'react-native';
+import React from 'react';
+
+import { Tabs } from 'expo-router';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import Icons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Icon2 from 'react-native-vector-icons/Fontisto';
+
 const BottomNavBar = () => {
-   const Tab=createBottomTabNavigator()
   return (
-    <Tab.Navigator initialRouteName='Dashboard'  screenOptions={{tabBarStyle:{
-      backgroundColor:'#1F2937',
-      height:70,
-    },
-    headerShown:false,
-    tabBarActiveTintColor:'#FFFFFF',
-    tabBarInactiveTintColor:'#9CA3AF',
-    
-    }} >
-      <Tab.Screen name='Dashboard' component={DashboardDrawer} options={{tabBarIcon:({color,size})=>(
-         <Icon name='dashboard' color={color} size={size}/>
-      )}}/>
-      <Tab.Screen name='Barcode Scan' component={BarcodeScan} options={{tabBarIcon:({color,size})=>(
-         <View className='-top-8 m-2 w-20 h-20 bg-[#fafafa] rounded-full items-center justify-center'>
-            <View className='w-16 h-16 bg-[#1F2937] border border-[#1F2937] rounded-full items-center justify-center'>
-            <Icons name='barcode-scan' color={color} size={size}/>
+    <Tabs
+      initialRouteName="dashboard"
+      screenOptions={{
+        tabBarStyle: {
+          backgroundColor: '#1F2937',
+          height: 70,
+        },
+        headerShown: false,
+        tabBarActiveTintColor: '#FFFFFF',
+        tabBarInactiveTintColor: '#9CA3AF',
+      }}
+    >
+      <Tabs.Screen
+        name="dashboard"
+        options={{
+          tabBarLabel: 'Dashboard',
+          tabBarIcon: () => (
+            <Icon name="dashboard" color='#fff' size={16} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="barcode_scan"
+        options={{
+          tabBarLabel: 'Barcode Scan',
+          tabBarIcon: () => (
+            <View
+              style={{
+                marginTop: -8,
+                marginLeft: 2,
+                width: 80,
+                height: 80,
+                backgroundColor: '#fafafa',
+                borderRadius: 40,
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}
+            >
+              <View
+                style={{
+                  width: 64,
+                  height: 64,
+                  backgroundColor: '#1F2937',
+                  borderRadius: 32,
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  borderColor: '#1F2937',
+                  borderWidth: 2,
+                }}
+              >
+                <Icons name="barcode-scan" color='#fff' size={16} />
+              </View>
             </View>
-            
-         </View>
-        
-      )}}/>
-      <Tab.Screen name='POS' component={POS} options={{tabBarIcon:({color,size})=>(
-         <Icon2 name='shopping-pos-machine' color={color} size={size}/>
-      )}}/>
-    </Tab.Navigator>
-  )
-}
-// shopping-pos-machine
-export default BottomNavBar
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="pos"
+        options={{
+          tabBarLabel: 'POS',
+          tabBarIcon: () => (
+            <Icon2 name="shopping-pos-machine" color='#fff' size={16} />
+          ),
+        }}
+      />
+    </Tabs>
+  );
+};
+
+export default BottomNavBar;

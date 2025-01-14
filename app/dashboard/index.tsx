@@ -1,0 +1,29 @@
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import SalesReport from './modules/report/sales_report';
+import StockReport from './modules/report/stock_report';
+import SoldProductsReport from './modules/report/sold_product_report';
+import ProductEntryReport from './modules/report/products_entry_report';
+import DashboardContent from './_components/DashboardContent';
+
+const Stack = createNativeStackNavigator();
+const DashboardMain = () => {
+  return (
+   
+      <Stack.Navigator initialRouteName='dashboard_content' screenOptions={{
+        headerStyle: {backgroundColor: '#e4e4e7'},
+        contentStyle:{backgroundColor: '#fafafa' },
+        headerTitleStyle: {color: '#00000' },
+        headerTitleAlign: 'center'}} >
+        <Stack.Screen name="dashboard_content" component={DashboardContent}  options={{ headerShown: false }}/>
+        <Stack.Screen name="SalesReport" component={SalesReport} options={{ headerTitle:'Sales Report' }} />
+        <Stack.Screen name="StockReport" component={StockReport} options={{ headerTitle:'Stock Report' }}/>
+        <Stack.Screen name="SoldProductsReport" component={SoldProductsReport}  options={{ headerTitle:'Sold Products Report' }}/>
+        <Stack.Screen name="ProductEntryReport" component={ProductEntryReport} options={{ headerTitle:'Product Entry Report' }}/>
+      </Stack.Navigator>
+    
+  )
+}
+
+
+
+export default DashboardMain
