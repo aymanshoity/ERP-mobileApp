@@ -16,10 +16,10 @@ const SubModuleList: React.FC<SubModuleListProps> = ({ module ,navigation}) => {
  
   const submoduleList: Record<string, SubModule[]> = {
     report: [
-      { url: 'SalesReport', name: 'Sales Report', icon: '' },
-      { url: 'StockReport', name: 'Stock Report', icon: '' },
-      { url: 'ProductEntryReport', name: 'Product Entry Report', icon: '' },
-      { url: 'SoldProductsReport', name: 'Sold Products Report', icon: '' },
+      { url: 'sales_report', name: 'Sales Report', icon: '' },
+      { url: 'stock_report', name: 'Stock Report', icon: '' },
+      { url: 'sold_products_report', name: 'Product Entry Report', icon: '' },
+      { url: 'product_entry_report', name: 'Sold Products Report', icon: '' },
     ],
   };
 

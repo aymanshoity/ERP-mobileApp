@@ -15,10 +15,10 @@ const DashboardMain = () => {
         headerTitleStyle: {color: '#00000' },
         headerTitleAlign: 'center'}} >
         <Stack.Screen name="dashboard_content" component={DashboardContent}  options={{ headerShown: false }}/>
-        <Stack.Screen name="SalesReport" component={SalesReport} options={{ headerTitle:'Sales Report' }} />
-        <Stack.Screen name="StockReport" component={StockReport} options={{ headerTitle:'Stock Report' }}/>
-        <Stack.Screen name="SoldProductsReport" component={SoldProductsReport}  options={{ headerTitle:'Sold Products Report' }}/>
-        <Stack.Screen name="ProductEntryReport" component={ProductEntryReport} options={{ headerTitle:'Product Entry Report' }}/>
+        <Stack.Screen name="sales_report" component={SalesReport} options={{ headerTitle:'Sales Report' }} />
+        <Stack.Screen name="stock_report" component={StockReport} options={{ headerTitle:'Stock Report' }}/>
+        <Stack.Screen name="sold_products_report" component={SoldProductsReport}  options={{ headerTitle:'Sold Products Report' }}/>
+        <Stack.Screen name="product_entry_report" component={ProductEntryReport} options={{ headerTitle:'Product Entry Report' }}/>
       </Stack.Navigator>
     
   )

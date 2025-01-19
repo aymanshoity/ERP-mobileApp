@@ -1,4 +1,4 @@
-import { View, Text, Image, TouchableOpacity, TextInput, Button, Platform, StyleSheet, ScrollView, KeyboardAvoidingView, Alert } from 'react-native'
+import { View, Text, Image, TouchableOpacity, Button, Platform, StyleSheet, ScrollView, KeyboardAvoidingView, Alert } from 'react-native'
 import React from 'react'
 import { Feather } from '@expo/vector-icons';
 import { useForm, Controller } from 'react-hook-form';

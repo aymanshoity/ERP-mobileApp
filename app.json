@@ -28,7 +28,7 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/lifestyle_erp_splashImage.png",
+          "image": "./assets/images/LSERP.png",
           "resizeMode": "contain",
           "backgroundColor": "#ffffff",
           

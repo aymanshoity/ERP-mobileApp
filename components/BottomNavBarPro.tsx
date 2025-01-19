@@ -1,5 +1,5 @@
-import { View, Text } from 'react-native'
-import React from 'react'
+import { View, Text, Keyboard } from 'react-native'
+import React, { useEffect, useState } from 'react'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import Icon from 'react-native-vector-icons/MaterialIcons';
@@ -11,10 +11,24 @@ import POS from '@/app/pos';
 
 const BottomNavBarPro = () => {
    const Tab=createBottomTabNavigator()
+   const [isKeyBoardVisible,setIsKeyboardVisible]=React.useState(false)
+   useEffect(()=>{
+      const showSubscription=Keyboard.addListener('keyboardDidShow',()=>{
+         setIsKeyboardVisible(true)
+      })
+      const hideSubscription=Keyboard.addListener('keyboardDidHide',()=>{
+         setIsKeyboardVisible(false)
+      })
+      return ()=>{
+         showSubscription.remove()
+         hideSubscription.remove()
+      }
+   },[])
   return (
-    <Tab.Navigator initialRouteName="dashboard" screenOptions={{tabBarStyle:{
+    <Tab.Navigator initialRouteName="dashboard"  screenOptions={{tabBarStyle:{
       backgroundColor:'#1F2937',
       height:55,
+      display:isKeyBoardVisible? 'none':'flex'
     },
     headerShown:false,
     tabBarActiveTintColor:'#FFFFFF',

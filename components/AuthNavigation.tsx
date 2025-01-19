@@ -12,8 +12,8 @@ const AuthNavigation = () => {
    // console.log(token)
   
    useEffect(()=>{
-      if(token===undefined) router.push({pathname:'/(login)'})
-         else router.push({pathname:'/(dashboard)'})
+      if(token===undefined) router.push({pathname:'/login'})
+         else router.push({pathname:'/dashboard'})
    },[token])
   return <Slot/>
 }
