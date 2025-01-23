@@ -1,21 +1,25 @@
-import { View, Text } from 'react-native'
+
 import React, { useEffect } from 'react'
 import { useSelector } from 'react-redux'
 import { RootState, userStore } from '@/redux/store/store'
-import { router, Slot } from 'expo-router'
-
-const AuthNavigation = () => {
-   // const user=useSelector((state:RootState)=>state)
+import { router, Slot } from 'expo-router';
+export const AuthNavigation = () => {
    const token=useSelector((state:RootState)=>state?.userInfo?.token)
-   
-   // console.log(user?.user)
    // console.log(token)
-  
+ 
    useEffect(()=>{
-      if(token===undefined) router.push({pathname:'/login'})
-         else router.push({pathname:'/dashboard'})
+      if(token===undefined){
+         // console.log('fsdf')
+         return router.replace('/login')}
+         else {
+            console.log('kkk')
+            return router.push({pathname:'/dashboard'})}
    },[token])
-  return <Slot/>
+
+return ( <Slot/>)
+  
+
+
+
 }
 
-export default AuthNavigation

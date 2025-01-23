@@ -1,6 +1,5 @@
 import { View, Text, TouchableOpacity, TextInput, Button, KeyboardAvoidingView, ScrollView, Platform } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
-import { Controller, useForm } from 'react-hook-form';
 import { DatePickerModal, registerTranslation, en } from 'react-native-paper-dates';
 import { format } from 'date-fns';
 import { Dropdown } from 'react-native-element-dropdown';
@@ -29,25 +28,26 @@ type salesReport = {
 };
 
 const SearchSales = () => {
-  const { handleSubmit, control, reset, formState: { errors }, setValue } = useForm<FormData>();
   const [range, setRange] = React.useState({ startDate: undefined, endDate: undefined });
   const [open, setOpen] = React.useState(false);
   const [outletList, setOutletList] = React.useState([]);
   const [loading, setLoading] = React.useState(false);
- const navigation=useNavigation()
+  const navigation = useNavigation()
   const formatDate = (date: Date | undefined) => (date ? format(date, 'dd/MM/yyyy') : '');
+  const formatFormDate = (date: Date | undefined) => (date ? format(date, 'yyyy-MM-dd HH:mm:ss') : '');
   const user = useSelector((state) => state?.userInfo)
-  // console.log(user?.token)
-  // console.log(user?.Protected)
-  const searchReport = useRef({
+  let searchReport = useRef({
     start: '',
     end: '',
-    keyward: '',
+    keyward: ' ',
     status: '',
     location: user?.profile?.branch?.is_outlet ? user?.profile?.branch.id : '',
     pageno: 1,
     page_size: 10
   })
+  console.log(searchReport.current)
+
+
   // Function to format date in dd/mm/yyyy
 
   const onDismiss = () => {
@@ -56,9 +56,9 @@ const SearchSales = () => {
 
   const onConfirm = ({ startDate, endDate }) => {
     setOpen(false);
-    console.log({ startDate, endDate });
+    console.log({ startDate: formatFormDate(startDate), endDate: formatFormDate(endDate) });
     setRange({ startDate, endDate });
-    setValue('date', { startDate, endDate })
+    // setValue('date', { startDate: formatFormDate(startDate), endDate: formatFormDate(endDate) })
   }
     ;
 
@@ -67,7 +67,7 @@ const SearchSales = () => {
       .then(result => {
         if (result !== undefined) {
           // console.log('hi')
-          // console.log(result)
+          console.log(result)
           setOutletList(result)
         }
 
@@ -94,25 +94,15 @@ const SearchSales = () => {
     )
   ];
 
-  const onSubmit = (data: FormData) => {
+  const handleSearch = () => {
     setLoading(true)
-    searchReport.current = {
-      ...searchReport.current,
-      start: data.date?.startDate || '',
-      end: data.date?.endDate || '',
-      keyward: data.keyword || '',
-      status: data.status || '',
-      location: data.outlet || '',
-    };
-    // setTimeout(() =>{ 
-    //   setLoading(false)}, 3000);
-    // console.log(data)
-    // console.log(searchReport.current)
-    getSalesReportP({salesReport:searchReport.current})
+    getSalesReportP({ salesReport: searchReport.current })
       .then(result => {
-        setLoading(false)
+        if(result !==undefined){
+          setLoading(false)
         // console.log(result)
-        navigation.navigate('searched_sale_report',{searchedReport:result})
+        navigation.navigate('searched_sale_report', { searchedReport: result ,searchReport:searchReport.current})
+        }
       })
   };
 
@@ -126,59 +116,49 @@ const SearchSales = () => {
           <View className='mb-4'>
             <View className='flex flex-col justify-center items-start gap-2 mb-1'>
               <Text>Keyword:</Text>
-              <Controller
-                control={control}
-                name="keyword"
-                render={({ field: { onChange, onBlur, value } }) => (
-                  <TextInput
-                    placeholder='Enter your keyword'
-                    className='bg-white w-full p-3 rounded-sm'
-                    onChangeText={onChange}
-                    onBlur={onBlur}
-                    value={value}
-                  />
-                )}
+
+              <TextInput
+                placeholder='Enter your keyword'
+                className='bg-white w-full p-3 rounded-sm'
+                onChangeText={(text) => {
+                  searchReport.current.keyward = text
+                  // console.log(searchReport.current.keyward)
+                }}
+
               />
+
             </View>
-            {errors.keyword && <Text className='text-red-400 text-right'>{errors.keyword.message}</Text>}
-          </View>
+           
 
           {/* Date */}
           <View className='mb-4'>
             <View className='flex flex-col justify-center items-start gap-2 mb-1'>
               <Text>Date:</Text>
-              <Controller
-                control={control}
-                name="date"
-                render={({ field: { onChange, onBlur } }) => (
-                  <TextInput
-                    onPress={() => {
-                      setOpen(true)
-                    }}
-                    placeholder='Pick range'
-                    className='bg-white w-full p-3 rounded-sm'
-                    onChangeText={(dateRange) => {
-                      console.log(dateRange)
-                      onChange(dateRange)
-                    }}
-                    onBlur={onBlur}
-                    value={range.startDate && range.endDate ? `${formatDate(range.startDate)} - ${formatDate(range.endDate)}` : ''}
-                  />
-                )}
+
+              <TextInput
+                onPress={() => {
+                  setOpen(true)
+                }}
+                placeholder='Pick range'
+                className='bg-white w-full p-3 rounded-sm'
+                onChangeText={(dateRange) => {
+                  // console.log(format(dateRange, 'yyyy-MM-dd HH:mm:ss'))
+                  searchReport.current.start = format(dateRange?.startDate, 'yyyy-MM-dd HH:mm:ss')
+                  searchReport.current.end = format(dateRange?.endDate, 'yyyy-MM-dd HH:mm:ss')
+                }}
+
+                value={range.startDate && range.endDate ? `${formatDate(range.startDate)} - ${formatDate(range.endDate)}` : ''}
               />
+
             </View>
-            {errors.date && <Text className='text-red-400 text-right'>{errors.date.message}</Text>}
+           
           </View>
 
           {/* Status */}
           <View className='mb-4'>
             <View className='flex flex-col justify-center items-start gap-2 mb-1'>
               <Text>Status:</Text>
-              <Controller
-                control={control}
-                name="status"
-                render={({ field: { onChange, value } }) => (
-
+              
                   <Dropdown
                     style={{ width: '100%', backgroundColor: '#fafafa', padding: 10 }}
                     data={Status}
@@ -186,26 +166,22 @@ const SearchSales = () => {
                     labelField="label"
                     valueField="value"
                     searchPlaceholder="Search..."
-                    value={value}
-                    onChange={(text) => onChange(text.value)}
+                    onChange={(text) => searchReport.current.status=text.value}
+                    value={searchReport.current.status}
+                    
 
 
                   />
 
-                )}
-              />
             </View>
-            {errors.status && <Text className='text-red-400 text-right'>{errors.status.message}</Text>}
+           
           </View>
 
           {/* Outlet */}
           <View className='mb-4'>
             <View className='flex flex-col justify-center items-start gap-2 mb-1'>
               <Text>Outlet:</Text>
-              <Controller
-                control={control}
-                name="outlet"
-                render={({ field: { onChange, value } }) => (
+              
                   <Dropdown
                     style={{ width: '100%', backgroundColor: '#fafafa', padding: 10 }}
                     data={Outlets}
@@ -213,19 +189,18 @@ const SearchSales = () => {
                     labelField="label"
                     valueField="value"
                     searchPlaceholder="Search..."
-                    value={value}
-                    onChange={(text) => onChange(text.value)}
+                    onChange={(text) => searchReport.current.location=text.value}
+                    value={searchReport.current.location}
 
                   />
-                )}
-              />
+              
             </View>
-            {errors.outlet && <Text className='text-red-400 text-right'>{errors.outlet.message}</Text>}
+           
           </View>
 
           {/* Search Button */}
           <TouchableOpacity className='mb-4'>
-            <Button title="Search" onPress={handleSubmit(onSubmit)} />
+            <Button title="Search" onPress={handleSearch} />
           </TouchableOpacity>
           {/* <Button title='move' onPress={()=>navigation.navigate('indicator')}/> */}
         </View>
@@ -238,17 +213,17 @@ const SearchSales = () => {
             visible={open}
             onDismiss={onDismiss}
             onConfirm={onConfirm}
-            startDate={range.startDate}
+            startDate={(range.startDate)}
             endDate={range.endDate}
 
           />
-          
-         
+
+
         )}
-      {loading && (<CustomLoader visible={loading} />)}
-     
+        {loading && (<CustomLoader visible={loading} />)}
+</View>
       </ScrollView>
-      
+
     </KeyboardAvoidingView>
   );
 };

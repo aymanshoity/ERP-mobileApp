@@ -12,7 +12,6 @@ const SalesReport = () => {
       headerShown: false}} >
       <Stack.Screen name="search_sale" component={SearchSales} />
       <Stack.Screen name="searched_sale_report" component={SearchedSaleReport} />
-      {/* <Stack.Screen name="indicator" component={CustomLoader} /> */}
 
     </Stack.Navigator>
   )

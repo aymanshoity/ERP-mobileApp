@@ -1,17 +1,18 @@
 import { View, Text } from 'react-native'
 import React, { useEffect } from 'react'
 import '../global.css'
-import AuthNavigation from "@/components/AuthNavigation";
-import { usePathname } from 'expo-router';
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import DashboardMain from './dashboard';
+import LoginPage from './login';
 
 const WelcomePage = () => {
-  const path=usePathname()
- const isLoginPage=path.includes('login')
- 
+  const Stack = createNativeStackNavigator();
+  
   return (
-    <View className="flex-1 justify-center items-center bg-[#fafafa]">
-     <AuthNavigation/>
-    </View>
+    <Stack.Navigator>
+      {/* <Stack.Screen name="dashboard" component={DashboardMain} /> */}
+      <Stack.Screen name="login" component={LoginPage} />
+    </Stack.Navigator>
   )
 }
 

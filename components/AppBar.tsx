@@ -1,20 +1,26 @@
 import { View, Text, TouchableOpacity } from 'react-native'
 import React from 'react'
 import { Appbar, Avatar } from 'react-native-paper'
-import { DrawerNavigationProp } from '@react-navigation/drawer'
-import { ParamListBase } from '@react-navigation/native'
+import { useDispatch } from 'react-redux'
+import { logout } from '@/redux/slices/userSlice'
+import { router } from 'expo-router'
 
 
-
-
-const AppBar= ({navigation}:any) => {
+const AppBar= () => {
+   const dispatch=useDispatch()
    
+   const handleLogout=()=>{
+      // console.log('jjhh')
+      dispatch(logout())
+      // console.log('jjhh')
+      router.push({pathname:'/login'})
+   }
 
    return (
      
          
          <Appbar.Header className='bg-[#fafafa] mx-5 z-10'>
-            <TouchableOpacity >
+            <TouchableOpacity onPress={handleLogout}>
                <Avatar.Image size={36} source={require('../assets/images/chuppu.jpg')} />
             </TouchableOpacity>
 

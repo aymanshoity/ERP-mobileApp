@@ -1,4 +1,4 @@
-import { View, Text, Image, TouchableOpacity, Button, Platform, StyleSheet, ScrollView, KeyboardAvoidingView, Alert } from 'react-native'
+import { View, Text, Image,TextInput, TouchableOpacity, Button, Platform, StyleSheet, ScrollView, KeyboardAvoidingView, Alert } from 'react-native'
 import React from 'react'
 import { Feather } from '@expo/vector-icons';
 import { useForm, Controller } from 'react-hook-form';
@@ -31,16 +31,16 @@ const LoginPage = () => {
 
 
   return (
-    <KeyboardAvoidingView className='flex-1' behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-      <ScrollView keyboardShouldPersistTaps='handled' contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#1f2937' }}>
-        <View className='flex-1 justify-center items-center '>
+    <KeyboardAvoidingView className='flex-1 w-full' behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+      <ScrollView keyboardShouldPersistTaps='handled' contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#1f2937',width:'100%' }}>
+        <View className='flex-1 justify-center items-center w-full'>
           <Image className="w-[180px] h-[100px]"
             source={require("../../assets/images/LSERP.png")}
             resizeMode="center"
 
           />
           <Text className='text-white mb-10 text-xl '>Login Page</Text>
-          <View className='w-[80%] mx-auto  '>
+          <View className=' mx-auto  '>
             <View className='mb-8'>
               <View className=' flex flex-col justify-center items-start  gap-2  mb-1'>
                 <Text className='text-white'>Username:</Text>
@@ -57,7 +57,7 @@ const LoginPage = () => {
 
                   render={({ field: { onChange, onBlur, value } }) => (
                     <TextInput
-                      // keyboardType='email-address'
+                      defaultValue='admin@theicthub.com '
                       placeholder='Enter your email'
                       className='bg-white w-full p-2 rounded-sm'
                       onChangeText={onChange}
@@ -91,6 +91,7 @@ const LoginPage = () => {
                     <View className='flex flex-row items-center'>
                       <TextInput
                         className='bg-white p-2 flex-1 rounded-sm'
+                        defaultValue='admin@theicthub'
                         placeholder='Enter your password'
                         keyboardType='default'
                         secureTextEntry={!isPasswordVisible}

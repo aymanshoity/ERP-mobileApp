@@ -39,12 +39,9 @@ const BottomNavBarPro = () => {
          <Icon name='dashboard' color={color} size={size}/>
       )}}/>
       <Tab.Screen name='barcode_scan' component={BarcodeScan} options={{title:'Barcode Scan', tabBarIcon:({color,size})=>(
-         <View className='-top-8 m-2 w-20 h-20 bg-[#fafafa] rounded-full items-center justify-center'>
-            <View className='w-16 h-16 bg-[#1F2937] border border-[#1F2937] rounded-full items-center justify-center'>
+         
             <Icons name='barcode-scan' color={color} size={size}/>
-            </View>
-            
-         </View>
+        
         
       )}}/>
       <Tab.Screen name='pos' component={POS} options={{title:'POS',tabBarIcon:({color,size})=>(

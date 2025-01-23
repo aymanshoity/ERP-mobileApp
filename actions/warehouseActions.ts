@@ -22,7 +22,7 @@ export const getAllLocationsPlain = async () => {
          return response.data
       }
    } catch (error) {
-
+      console.log(error)
       return false;
    }
 };

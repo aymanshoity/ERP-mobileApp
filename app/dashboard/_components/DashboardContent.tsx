@@ -6,13 +6,15 @@ import { Surface } from 'react-native-paper'
 import Summary from './Summary'
 import ModuleList from './ModuleList'
 import { useNavigation } from '@react-navigation/native'
-
+import { useSelector } from 'react-redux'
+import { RootState, userStore } from '@/redux/store/store'
 
 
 const DashboardContent = () => {
    const path = usePathname()
      console.log('path', path)
      const navigation=useNavigation()
+     
   return (
    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
    <View className='h-screen  bg-[#fafafa]'>

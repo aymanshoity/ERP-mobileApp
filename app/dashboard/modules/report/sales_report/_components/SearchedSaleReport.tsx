@@ -6,19 +6,25 @@ import SalesReportSummary from './SalesReportSummary'
 interface SearchedSaleReportProps{
   route:{
     params:{
-      searchedReport:object
+      searchedReport:object,
+      searchReport:object,
+      
     }
   }
 }
 const SearchedSaleReport = ({route}:SearchedSaleReportProps) => {
   const {searchedReport}=route.params ||{}
+  const {searchReport}=route.params ||{}
   console.log('hb');
   console.log(searchedReport)
+
+
   return (
-    <View>
+    <View className='mb-[300px]'>
       
       <SalesReportSummary data={searchedReport}/>
-      <RenderSalesCard data={searchedReport?.results}/>
+      <RenderSalesCard pageDetails={searchReport} data={searchedReport}/>
+    
     </View>
   )
 }

@@ -5,20 +5,16 @@ import { useEffect, useState } from "react";
 import { router, Slot, usePathname } from "expo-router";
 import {Provider, useSelector} from 'react-redux'
 import {persistor, RootState, userStore} from '../redux/store/store'
-
 import { PersistGate } from "redux-persist/integration/react";
-import { ActivityIndicator } from "react-native";
 import { PaperProvider } from 'react-native-paper';
-import BottomNavBar from "@/components/BottomNavBar";
-import BottomNavBarPro from "@/components/BottomNavBarPro";
+import { AuthNavigation } from "@/components/AuthNavigation";
 // Keep the splash screen visible while 
 // we fetch resources
 
 
 
 export default function RootLayout() {
- const path=usePathname()
- const isLoginPage=path.includes('login')
+  const path=usePathname().includes('/login')
   const [isSplashScreenVisible,setSplashScreenVisible]=useState(true)
   useEffect(()=>{
     const showSplashScreen=async()=>{
@@ -35,6 +31,8 @@ export default function RootLayout() {
     
   },[])
 
+ 
+
   if (isSplashScreenVisible) {
     // Render the splash screen manually
     return (
@@ -50,11 +48,11 @@ export default function RootLayout() {
    
   return (
     <Provider store={userStore}>  
-    <PersistGate loading={<ActivityIndicator size="large" color="#0000ff" />} persistor={persistor}>
+    <PersistGate  persistor={persistor}>
     <PaperProvider>
-     
-    {/* {!isLoginPage && <BottomNavBar/>} */}
-    {!isLoginPage && <BottomNavBarPro/>}
+      
+      <AuthNavigation/>
+   
     </PaperProvider>
    
     </PersistGate>
@@ -62,5 +60,3 @@ export default function RootLayout() {
     </Provider>
   );
 }
-
-
