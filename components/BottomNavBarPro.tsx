@@ -6,8 +6,8 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import Icons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Icon2 from 'react-native-vector-icons/Fontisto';
 import DashboardMain from '@/app/dashboard';
-import BarcodeScan from '@/app/barcode_scan';
-import POS from '@/app/pos';
+import BarcodeScan from '@/app/dashboard/barcode_scan';
+import POS from '@/app/dashboard/pos';
 
 const BottomNavBarPro = () => {
    const Tab=createBottomTabNavigator()
@@ -25,7 +25,7 @@ const BottomNavBarPro = () => {
       }
    },[])
   return (
-    <Tab.Navigator initialRouteName="dashboard"  screenOptions={{tabBarStyle:{
+    <Tab.Navigator initialRouteName="dashboard_tab"  screenOptions={{tabBarStyle:{
       backgroundColor:'#1F2937',
       height:55,
       display:isKeyBoardVisible? 'none':'flex'
@@ -35,7 +35,7 @@ const BottomNavBarPro = () => {
     tabBarInactiveTintColor:'#9CA3AF',
     
     }} >
-      <Tab.Screen name='dashboard' component={DashboardMain} options={{title:'Dashboard', tabBarIcon:({color,size})=>(
+      <Tab.Screen name='dashboard_tab' component={DashboardMain} options={{title:'Dashboard', tabBarIcon:({color,size})=>(
          <Icon name='dashboard' color={color} size={size}/>
       )}}/>
       <Tab.Screen name='barcode_scan' component={BarcodeScan} options={{title:'Barcode Scan', tabBarIcon:({color,size})=>(

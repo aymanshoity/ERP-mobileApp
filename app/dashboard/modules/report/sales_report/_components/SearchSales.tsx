@@ -57,6 +57,8 @@ const SearchSales = () => {
   const onConfirm = ({ startDate, endDate }) => {
     setOpen(false);
     console.log({ startDate: formatFormDate(startDate), endDate: formatFormDate(endDate) });
+    searchReport.current.start = formatFormDate(startDate)
+    searchReport.current.end = formatFormDate(endDate)
     setRange({ startDate, endDate });
     // setValue('date', { startDate: formatFormDate(startDate), endDate: formatFormDate(endDate) })
   }
@@ -98,10 +100,10 @@ const SearchSales = () => {
     setLoading(true)
     getSalesReportP({ salesReport: searchReport.current })
       .then(result => {
-        if(result !==undefined){
+        if (result !== undefined) {
           setLoading(false)
-        // console.log(result)
-        navigation.navigate('searched_sale_report', { searchedReport: result ,searchReport:searchReport.current})
+          // console.log(result)
+          navigation.navigate('searched_sale_report', { searchedReport: result, searchReport: searchReport.current })
         }
       })
   };
@@ -128,100 +130,100 @@ const SearchSales = () => {
               />
 
             </View>
-           
-
-          {/* Date */}
-          <View className='mb-4'>
-            <View className='flex flex-col justify-center items-start gap-2 mb-1'>
-              <Text>Date:</Text>
-
-              <TextInput
-                onPress={() => {
-                  setOpen(true)
-                }}
-                placeholder='Pick range'
-                className='bg-white w-full p-3 rounded-sm'
-                onChangeText={(dateRange) => {
-                  // console.log(format(dateRange, 'yyyy-MM-dd HH:mm:ss'))
-                  searchReport.current.start = format(dateRange?.startDate, 'yyyy-MM-dd HH:mm:ss')
-                  searchReport.current.end = format(dateRange?.endDate, 'yyyy-MM-dd HH:mm:ss')
-                }}
-
-                value={range.startDate && range.endDate ? `${formatDate(range.startDate)} - ${formatDate(range.endDate)}` : ''}
-              />
-
-            </View>
-           
-          </View>
-
-          {/* Status */}
-          <View className='mb-4'>
-            <View className='flex flex-col justify-center items-start gap-2 mb-1'>
-              <Text>Status:</Text>
-              
-                  <Dropdown
-                    style={{ width: '100%', backgroundColor: '#fafafa', padding: 10 }}
-                    data={Status}
-                    maxHeight={300}
-                    labelField="label"
-                    valueField="value"
-                    searchPlaceholder="Search..."
-                    onChange={(text) => searchReport.current.status=text.value}
-                    value={searchReport.current.status}
-                    
 
 
-                  />
+            {/* Date */}
+            <View className='mb-4'>
+              <View className='flex flex-col justify-center items-start gap-2 mb-1'>
+                <Text>Date:</Text>
+
+                <TextInput
+                  onPress={() => {
+                    setOpen(true)
+                  }}
+                  placeholder='Pick range'
+                  className='bg-white w-full p-3 rounded-sm'
+                  onChangeText={(dateRange) => {
+                    // console.log(format(dateRange, 'yyyy-MM-dd HH:mm:ss'))
+                    searchReport.current.start = formatFormDate(dateRange?.startDate)
+                    searchReport.current.end = formatFormDate(dateRange?.endDate)
+                  }}
+
+                  value={range.startDate && range.endDate ? `${formatDate(range.startDate)} - ${formatDate(range.endDate)}` : ''}
+                />
+
+              </View>
 
             </View>
-           
-          </View>
 
-          {/* Outlet */}
-          <View className='mb-4'>
-            <View className='flex flex-col justify-center items-start gap-2 mb-1'>
-              <Text>Outlet:</Text>
-              
-                  <Dropdown
-                    style={{ width: '100%', backgroundColor: '#fafafa', padding: 10 }}
-                    data={Outlets}
-                    maxHeight={300}
-                    labelField="label"
-                    valueField="value"
-                    searchPlaceholder="Search..."
-                    onChange={(text) => searchReport.current.location=text.value}
-                    value={searchReport.current.location}
+            {/* Status */}
+            <View className='mb-4'>
+              <View className='flex flex-col justify-center items-start gap-2 mb-1'>
+                <Text>Status:</Text>
 
-                  />
-              
+                <Dropdown
+                  style={{ width: '100%', backgroundColor: '#fafafa', padding: 10 }}
+                  data={Status}
+                  maxHeight={300}
+                  labelField="label"
+                  valueField="value"
+                  searchPlaceholder="Search..."
+                  onChange={(text) => searchReport.current.status = text.value}
+                  value={searchReport.current.status}
+
+
+
+                />
+
+              </View>
+
             </View>
-           
+
+            {/* Outlet */}
+            <View className='mb-4'>
+              <View className='flex flex-col justify-center items-start gap-2 mb-1'>
+                <Text>Outlet:</Text>
+
+                <Dropdown
+                  style={{ width: '100%', backgroundColor: '#fafafa', padding: 10 }}
+                  data={Outlets}
+                  maxHeight={300}
+                  labelField="label"
+                  valueField="value"
+                  searchPlaceholder="Search..."
+                  onChange={(text) => searchReport.current.location = text.value}
+                  value={searchReport.current.location}
+
+                />
+
+              </View>
+
+            </View>
+
+            {/* Search Button */}
+            <TouchableOpacity className='mb-4'>
+              <Button title="Search" onPress={handleSearch} />
+            </TouchableOpacity>
+            {/* <Button title='move' onPress={()=>navigation.navigate('indicator')}/> */}
           </View>
 
-          {/* Search Button */}
-          <TouchableOpacity className='mb-4'>
-            <Button title="Search" onPress={handleSearch} />
-          </TouchableOpacity>
-          {/* <Button title='move' onPress={()=>navigation.navigate('indicator')}/> */}
+          {/* DatePicker Modal */}
+          {open && (
+            <DatePickerModal
+              locale="en"
+              mode="range"
+              visible={open}
+              onDismiss={onDismiss}
+              onConfirm={onConfirm}
+              startDate={(range.startDate)}
+              endDate={range.endDate}
+
+            />
+
+
+          )}
+          {loading && (<CustomLoader visible={loading} />)}
         </View>
-
-        {/* DatePicker Modal */}
-        {open && (
-          <DatePickerModal
-            locale="en"
-            mode="range"
-            visible={open}
-            onDismiss={onDismiss}
-            onConfirm={onConfirm}
-            startDate={(range.startDate)}
-            endDate={range.endDate}
-
-          />
-
-
-        )}
-        {loading && (<CustomLoader visible={loading} />)}
-</View>
       </ScrollView>
 
     </KeyboardAvoidingView>

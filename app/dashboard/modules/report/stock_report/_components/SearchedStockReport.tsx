@@ -1,24 +1,28 @@
 import { View, Text } from 'react-native'
 import React from 'react'
-import RenderSalesCard from './RenderStockCard'
+
+import StockReportSummary from './StockReportSummary'
+import RenderStockCard from './RenderStockCard'
 
 
 interface SearchedStockReportProps{
   route:{
     params:{
-      searchedReport:object
+      searchedReport:object,
+      searchReport:object,
     }
   }
 }
 const SearchedStockReport = ({route}:SearchedStockReportProps) => {
   const {searchedReport}=route.params ||{}
+  const {searchReport}=route.params ||{}
   console.log('hb');
   console.log(searchedReport)
   return (
-    <View>
+    <View className='mb-[300px]'>
       
-      {/* <SalesReportSummary data={searchedReport}/>
-      <RenderSalesCard data={searchedReport?.results}/> */}
+      <StockReportSummary data={searchedReport}/>
+      <RenderStockCard pageDetails={searchReport} data={searchedReport}/>
     </View>
   )
 }

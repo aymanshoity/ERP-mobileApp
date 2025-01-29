@@ -1,9 +1,8 @@
 import { View, Text, FlatList, TouchableOpacity, ActivityIndicator } from 'react-native'
 import React from 'react'
 import dayjs from 'dayjs'
-import { DataTable } from 'react-native-paper';
 import { getSalesReportP } from '@/actions/reportActions';
-import CustomLoader from '@/components/CustomLoader';
+
 interface RenderCardProps {
   data: object
   pageDetails: object
@@ -29,7 +28,7 @@ const RenderSalesCard = ({ data, pageDetails }: RenderCardProps) => {
         renderItem={({ item }) => (
           <TouchableOpacity className='bg-zinc-200 border-b border-zinc-400 w-full  p-5'>
             <View className='flex flex-row justify-between items-center'><Text className='text-lg font-semibold'>Inv No. {item?.invoice_number}</Text><Text className='font-semibold'>{item?.payment_methods[0].amount} BDT</Text></View>
-            <View className='flex flex-row justify-between items-center'><Text className=''>{dayjs(item?.issue_date).format('d MMM,YYYY')}</Text><Text className='font-semibold'>{item?.due == 0 && <Text className='text-green-500'>Paid</Text>}</Text></View>
+            <View className='flex flex-row justify-between items-center'><Text className=''>{dayjs(item?.issue_date).format('DD MMM, YYYY')}</Text><Text className='font-semibold'>{item?.due == 0 && <Text className='text-green-500'>Paid</Text>}</Text></View>
             <View className='flex flex-row justify-between items-center'><Text className=''>{item?.payment_methods[0].method}</Text></View>
             <View className='flex flex-row justify-between items-center'><Text className=''>{item?.Location[0]?.name}</Text></View>
           </TouchableOpacity>

@@ -6,6 +6,7 @@ import { signIn } from '@/actions/authActions';
 import { useDispatch } from 'react-redux';
 import { login } from '@/redux/slices/userSlice';
 import { router } from 'expo-router';
+import CustomLoader from '@/components/CustomLoadingLoader';
 type FormData = {
   username: string
   password: string
@@ -13,16 +14,17 @@ type FormData = {
 
 const LoginPage = () => {
   const [isPasswordVisible, setIsPasswordVisible] = React.useState(false)
+  const [loading, setLoading] = React.useState(false)
   const dispatch=useDispatch()
   const { handleSubmit, control, reset, formState: { errors } } = useForm<FormData>()
   const onSubmit = (data: FormData) => {
-    // console.log(data);
+    setLoading(true)
     signIn(data)
    .then(result=>{
       // console.log(result)
       if(result !== false){
         dispatch(login(result))
-        Alert.alert('token put in the store.');
+        setLoading(false)
         router.push({pathname:'/(dashboard)'})
       }
       
@@ -40,9 +42,9 @@ const LoginPage = () => {
 
           />
           <Text className='text-white mb-10 text-xl '>Login Page</Text>
-          <View className=' mx-auto  '>
+          <View className='w-[85%] mx-auto  '>
             <View className='mb-8'>
-              <View className=' flex flex-col justify-center items-start  gap-2  mb-1'>
+              <View className=' flex flex-col justify-center items-start  gap-2 w-full mb-1'>
                 <Text className='text-white'>Username:</Text>
                 <Controller
                   control={control}
@@ -124,6 +126,7 @@ const LoginPage = () => {
             </TouchableOpacity>
           </View>
         </View>
+        {loading && <CustomLoader visible={loading}/>}
       </ScrollView>
     </KeyboardAvoidingView>
 
