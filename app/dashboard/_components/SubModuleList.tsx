@@ -17,6 +17,10 @@ interface SubModule {
 const SubModuleList: React.FC<SubModuleListProps> = ({ module, navigation }) => {
 
   const submoduleList: Record<string, SubModule[]> = {
+    stock: [
+      { url: 'current_stock', name: 'Current Stock', icon: require('../../../assets/images/current_stock.png') },
+      
+    ],
     report: [
       { url: 'sales_report', name: 'Sales Report', icon: require('../../../assets/images/sales_report.png') },
       { url: 'stock_report', name: 'Stock Report', icon: require('../../../assets/images/stock_report.png') },
@@ -30,11 +34,11 @@ const SubModuleList: React.FC<SubModuleListProps> = ({ module, navigation }) => 
       {submoduleList[module] && (
         <FlatList
           nestedScrollEnabled
-          numColumns={4}
+          horizontal
           data={submoduleList[module]}
           keyExtractor={(item) => item?.url}
           renderItem={({ item }) => (
-            <TouchableOpacity onPress={() => navigation.navigate(`${item.url}`)} className=' flex-1 justify-center items-center '>
+            <TouchableOpacity onPress={() => navigation.navigate(`${item.url}`)} className='mr-3 flex-1 justify-center items-center '>
              
              
               <View className='bg-stone-200 border border-stone-300  rounded-full p-2 mb-2'>
@@ -44,7 +48,7 @@ const SubModuleList: React.FC<SubModuleListProps> = ({ module, navigation }) => 
               />
               </View>
             <Text className='text-[10px] text-stone-700'>{item.name.split('Report')}</Text>
-            <Text className='text-[10px] text-stone-700'>Report</Text>
+            <Text className='text-[10px] text-stone-700'> {item.name.includes('Report') &&  <Text>Report</Text>}</Text>
               
             </TouchableOpacity>
             

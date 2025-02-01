@@ -18,7 +18,7 @@ const CustomLoader = ({ visible }: CustomLoaderProps) => {
     >
       <View style={styles.overlay}>
       <View className='flex-1 justify-center items-center'>
-        <LottieView style={{ flex: 1, width: 200, height: 200 }} source={require('../assets/images/loader.json')} autoPlay loop />
+        <LottieView style={{ flex: 1, width: 100, height: 100 }} source={require('../assets/images/loader.json')} autoPlay loop />
       </View>
       </View>
     </Modal>

@@ -5,16 +5,13 @@ interface SearchedProductEntryReportSummaryProps{
 data:object
 }
 const ProductEntryReportSummary = ({data}:SearchedProductEntryReportSummaryProps) => {
-
+ const total=data.results?.length
    
   return (
     <View className='p-5'>
       <Text>Summary</Text>
-      <View className='flex flex-row justify-between items-center'><Text>Invoices:</Text><Text>{data?.count}</Text></View>
-      <View className='flex flex-row justify-between items-center'><Text>Bill:</Text><Text>{data?.count}</Text></View>
-      <View className='flex flex-row justify-between items-center'><Text>Sales Discount:</Text><Text>{data?.count}</Text></View>
-      <View className='flex flex-row justify-between items-center'><Text>Product Discount:</Text><Text>{data?.count}</Text></View>
-      <View className='flex flex-row justify-between items-center'><Text>Payment:</Text><Text>{data?.count}</Text></View>
+      <View className='flex flex-row justify-between items-center'><Text>Total Quantity:</Text><Text>{data?.results?.reduce((acc, item) => acc + item.quantity, 0)}</Text></View>
+
    
       
     </View>

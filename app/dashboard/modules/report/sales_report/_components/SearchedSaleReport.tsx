@@ -20,7 +20,7 @@ const SearchedSaleReport = ({route}:SearchedSaleReportProps) => {
 
 
   return (
-    <View className='mb-[300px]'>
+    <View className='pb-[250px]'>
       
       <SalesReportSummary data={searchedReport}/>
       <RenderSalesCard pageDetails={searchReport} data={searchedReport}/>

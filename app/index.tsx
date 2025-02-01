@@ -11,7 +11,7 @@ const WelcomePage = () => {
   return (
     <Stack.Navigator>
       {/* <Stack.Screen name="dashboard" component={DashboardMain} /> */}
-      <Stack.Screen name="login" component={LoginPage} />
+      <Stack.Screen name="login" component={LoginPage} options={{headerShown:false}} />
     </Stack.Navigator>
   )
 }

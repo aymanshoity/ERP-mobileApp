@@ -56,7 +56,7 @@ const RenderProductEntryCard = ({ data, pageDetails }: RenderCardProps) => {
             </View>)
           }
         }
-        ListHeaderComponent={<Text className='text-center p-2'>Sales List</Text>}
+        ListHeaderComponent={<Text className='text-center p-2'> {dayjs(pageDetails.start).format('DD MMM,YYYY')} - {dayjs(pageDetails.end).format('DD MMM,YYYY')}</Text>}
       />
 
     </View>

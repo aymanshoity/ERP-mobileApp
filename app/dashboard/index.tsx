@@ -4,6 +4,7 @@ import StockReport from './modules/report/stock_report';
 import SoldProductsReport from './modules/report/sold_product_report';
 import ProductEntryReport from './modules/report/products_entry_report';
 import DashboardContent from './_components/DashboardContent';
+import CurrentStock from './modules/stock/stock_report';
 
 const Stack = createNativeStackNavigator();
 const DashboardMain = () => {
@@ -15,6 +16,7 @@ const DashboardMain = () => {
         headerTitleStyle: {color: '#00000' },
         headerTitleAlign: 'center'}} >
         <Stack.Screen name="dashboard_content" component={DashboardContent}  options={{ headerShown: false }}/>
+        <Stack.Screen name="current_stock" component={CurrentStock} options={{ headerTitle:'Current Stock' }} />
         <Stack.Screen name="sales_report" component={SalesReport} options={{ headerTitle:'Sales Report' }} />
         <Stack.Screen name="stock_report" component={StockReport} options={{ headerTitle:'Stock Report' }}/>
         <Stack.Screen name="sold_products_report" component={SoldProductsReport}  options={{ headerTitle:'Sold Products Report' }}/>

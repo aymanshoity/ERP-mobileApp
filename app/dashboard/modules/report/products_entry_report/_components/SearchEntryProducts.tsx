@@ -39,9 +39,9 @@ const SearchEntryProduct = () => {
     marchand: '',
     location: user?.profile?.branch?.is_outlet ? user?.profile?.branch.id : '',
     pageno: 1,
-    page_size: 10
+    page_size: 10,
   })
-  console.log(searchReport.current)
+  // console.log(searchReport.current)
 
 
   // Function to format date in dd/mm/yyyy
@@ -52,7 +52,7 @@ const SearchEntryProduct = () => {
 
   const onConfirm = ({ startDate, endDate }) => {
     setOpen(false);
-    console.log({ startDate: formatFormDate(startDate), endDate: formatFormDate(endDate) });
+    // console.log({ startDate: formatFormDate(startDate), endDate: formatFormDate(endDate) });
     searchReport.current.start = formatFormDate(startDate)
     searchReport.current.end = formatFormDate(endDate)
     setRange({ startDate, endDate });
@@ -80,7 +80,7 @@ const SearchEntryProduct = () => {
       })
       getAllContactMerchandiser()
       .then(result=>{
-        console.log(result)
+        // console.log(result)
         setSupplierList(result)
       })
   }, [])
@@ -115,7 +115,7 @@ const SearchEntryProduct = () => {
       .then(result => {
         if (result !== undefined) {
           setLoading(false)
-          // console.log(result)
+          console.log(result?.results?.length)
           navigation.navigate('searched_product_entry_report', { searchedReport: result, searchReport: searchReport.current })
         }
       })

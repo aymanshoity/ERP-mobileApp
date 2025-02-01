@@ -21,7 +21,7 @@ const SearchedProductEntryReport = ({route}:SearchedProductEntryReportProps) => 
 
 
   return (
-    <View className='mb-[300px]'>
+    <View className='pb-[150px]'>
       
       <ProductEntryReportSummary data={searchedReport}/>
       <RenderProductEntryCard pageDetails={searchReport} data={searchedReport}/>
