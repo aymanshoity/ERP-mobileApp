@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from "react";
-import { View, Text, Button, StyleSheet } from "react-native";
+import { View, Text, Button, StyleSheet, Image, TouchableOpacity } from "react-native";
 import { Camera, CameraView, useCameraPermissions } from "expo-camera";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { useNavigation } from "@react-navigation/native";
 import { getProductSearchResultforsales } from "@/actions/productDetails";
-
+import CustomScanner from "@/components/CustomScanner";
+import { Ionicons } from '@expo/vector-icons';
 
 const Stack = createNativeStackNavigator();
 const ScanBarcode: React.FC = () => {
@@ -29,11 +30,12 @@ const ScanBarcode: React.FC = () => {
    console.log(permission?.granted)
 
    return (
-      <View className="flex-1 justify-center items-center bg-black opacity-40">
-         <Text>barcode</Text>
+      <View className="flex-1 items-center justify-center gap-5 bg-black">
+        
+         <Text className="text-white font-bold text-3xl text-center">Scan Barcode</Text>
          {!permission?.granted && <Button title="Allow Camera" onPress={requestPermission} />}
          {permission?.granted && <CameraView
-            style={{ width: 300, height: 150, borderColor: '#FFFFFF', borderWidth: 10, borderRadius: 8, }}
+            style={{ width: 250, height: 200 }}
             facing="back"
             barcodeScannerSettings={{ barcodeTypes: ["code128", "ean13", "upcA"] }}
             onBarcodeScanned={(data) => {
@@ -53,6 +55,12 @@ const ScanBarcode: React.FC = () => {
             }}
 
          />}
+         {permission?.granted &&
+            <CustomScanner visible={true} />}
+         {/* {permission?.granted && 
+         <Image style={{ height: '180', width: '180',position:'absolute' ,top:'35%' }} 
+         contentFit="none"
+         source={require('../../../../assets/images/scan.png')} /> } */}
       </View>
    )
 }

@@ -5,9 +5,11 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import Icons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Icon2 from 'react-native-vector-icons/Fontisto';
+import Icon3 from 'react-native-vector-icons/FontAwesome';
 import DashboardMain from '@/app/dashboard';
 import BarcodeScan from '@/app/dashboard/barcode_scan';
 import POS from '@/app/dashboard/pos';
+import Profile from '@/app/dashboard/profile';
 
 const BottomNavBarPro = () => {
    const Tab=createBottomTabNavigator()
@@ -28,6 +30,7 @@ const BottomNavBarPro = () => {
     <Tab.Navigator initialRouteName="dashboard_tab"  screenOptions={{tabBarStyle:{
       backgroundColor:'#1F2937',
       height:55,
+      zIndex:100,
       display:isKeyBoardVisible? 'none':'flex'
     },
     headerShown:false,
@@ -44,9 +47,12 @@ const BottomNavBarPro = () => {
         
         
       )}}/>
-      <Tab.Screen name='pos' component={POS} options={{title:'POS',tabBarIcon:({color,size})=>(
-         <Icon2 name='shopping-pos-machine' color={color} size={size}/>
+      <Tab.Screen name='profile' component={Profile} options={{title:'Profile',tabBarIcon:({color,size})=>(
+         <Icon3 name='user' color={color} size={size}/>
       )}}/>
+      {/* <Tab.Screen name='pos' component={POS} options={{title:'Profile',tabBarIcon:({color,size})=>(
+         <Icon2 name='shopping-pos-machine' color={color} size={size}/>
+      )}}/> */}
      
     </Tab.Navigator>
   )

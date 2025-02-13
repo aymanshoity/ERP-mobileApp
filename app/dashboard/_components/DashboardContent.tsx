@@ -1,4 +1,4 @@
-import { View, Text, KeyboardAvoidingView, Platform,StyleSheet } from 'react-native'
+import { View, Text, KeyboardAvoidingView, Platform,StyleSheet, ScrollView } from 'react-native'
 import React from 'react'
 import { usePathname } from 'expo-router'
 import AppBar from '@/components/AppBar'
@@ -8,6 +8,8 @@ import ModuleList from './ModuleList'
 import { useNavigation } from '@react-navigation/native'
 import { useSelector } from 'react-redux'
 import { RootState, userStore } from '@/redux/store/store'
+import AnimatedStackCard from './AnimatedStackCard'
+import AnimatedStackSummaryCard from './AnimatedStackSummaryCard'
 
 
 const DashboardContent = () => {
@@ -19,15 +21,20 @@ const DashboardContent = () => {
    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
    <View className='h-screen  bg-[#fafafa]'>
      <AppBar />
-     <View className='pt-8 px-5 '>
-       <Surface className='h-fit w-full mb-5 ' elevation={5} style={styles.surface}  >
-        <Summary/>
-       </Surface>
-
-       <View>
-         <ModuleList navigation={navigation} />
+     <ScrollView>
+     <View className='pt-8 px-8 my-44'>
+       <View className='h-fit w-full mb-36  '  style={styles.surface}  >
+        {/* <Summary/> */}
+        <AnimatedStackSummaryCard/>
+        {/* <AnimatedStackCard/> */}
        </View>
-     </View>
+
+        {/* <View>
+         <ModuleList navigation={navigation} />
+       </View> */}
+     </View> 
+     </ScrollView>
+    
 
 
    </View>

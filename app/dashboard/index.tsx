@@ -5,12 +5,13 @@ import SoldProductsReport from './modules/report/sold_product_report';
 import ProductEntryReport from './modules/report/products_entry_report';
 import DashboardContent from './_components/DashboardContent';
 import CurrentStock from './modules/stock/stock_report';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 const Stack = createNativeStackNavigator();
 const DashboardMain = () => {
   return (
-   
-      <Stack.Navigator initialRouteName='dashboard_content' screenOptions={{
+   <GestureHandlerRootView>
+ <Stack.Navigator initialRouteName='dashboard_content' screenOptions={{
         headerStyle: {backgroundColor: '#e4e4e7'},
         contentStyle:{backgroundColor: '#fafafa' },
         headerTitleStyle: {color: '#00000' },
@@ -22,6 +23,8 @@ const DashboardMain = () => {
         <Stack.Screen name="sold_products_report" component={SoldProductsReport}  options={{ headerTitle:'Sold Products Report' }}/>
         <Stack.Screen name="product_entry_report" component={ProductEntryReport} options={{ headerTitle:'Product Entry Report' }}/>
       </Stack.Navigator>
+   </GestureHandlerRootView>
+     
     
   )
 }

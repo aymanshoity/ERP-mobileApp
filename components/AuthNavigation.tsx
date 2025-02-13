@@ -12,7 +12,7 @@ export const AuthNavigation = () => {
          // console.log('fsdf')
          return router.replace('/login')}
          else {
-            console.log('kkk')
+            // console.log('kkk')
             return router.push({pathname:'/dashboard'})}
    },[token])
 
