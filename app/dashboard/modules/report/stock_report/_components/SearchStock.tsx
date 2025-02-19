@@ -29,7 +29,7 @@ const user = useSelector((state) => state?.userInfo)
     pageno: 1,
     page_size: 10
   })
-  // console.log(searchReport.current)
+  // //console.log(searchReport.current)
 
 
     ;
@@ -38,8 +38,8 @@ const user = useSelector((state) => state?.userInfo)
     getAllTransferLocation()
       .then(result => {
         if (result !== undefined) {
-          // console.log('hi')
-          // console.log(result)
+          // //console.log('hi')
+          // //console.log(result)
           setOutletList(result)
         }
 
@@ -60,7 +60,7 @@ const user = useSelector((state) => state?.userInfo)
       .then(result => {
         if(result !==undefined){
           setLoading(false)
-        // console.log(result)
+        // //console.log(result)
         navigation.navigate('searched_stock_report', { searchedReport: result ,searchReport:searchReport.current})
         }
       })
@@ -82,7 +82,7 @@ const user = useSelector((state) => state?.userInfo)
                 className='bg-white w-full p-3 rounded-sm'
                 onChangeText={(text) => {
                   searchReport.current.keyward = text
-                  // console.log(searchReport.current.keyward)
+                  // //console.log(searchReport.current.keyward)
                 }}
 
               />

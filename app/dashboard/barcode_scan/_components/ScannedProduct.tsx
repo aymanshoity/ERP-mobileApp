@@ -116,8 +116,8 @@ const ScannedProduct = ({ route }: SearchedStockReportProps) => {
   const { searchedReport = {} } = route.params || {};
   const { searchReport = {} } = route.params || {};
 
-  console.log('Scanned Product Data:', searchedReport);
-  // console.log ('imageData:', imageData);
+  //console.log('Scanned Product Data:', searchedReport);
+  // //console.log ('imageData:', imageData);
 
   const [stockData, setStockData] = React.useState(searchedReport.results || []);
 

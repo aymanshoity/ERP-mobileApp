@@ -10,9 +10,9 @@ const AppBar= () => {
    const dispatch=useDispatch()
    
    const handleLogout=()=>{
-      // console.log('jjhh')
+      // //console.log('jjhh')
       dispatch(logout())
-      // console.log('jjhh')
+      // //console.log('jjhh')
       router.push({pathname:'/login'})
    }
 

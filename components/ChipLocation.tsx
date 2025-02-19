@@ -4,7 +4,7 @@ import React from 'react'
 
 
 const ChipLocation = () => {
-  //  console.log(isLocationPressed)
+  //  //console.log(isLocationPressed)
   return (
     <View className='z-10'>
       <TouchableOpacity  >

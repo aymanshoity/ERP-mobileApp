@@ -16,13 +16,13 @@ export const getAllCategory = async () => {
 
    try {
       const response = await Axios.get("/api/product/category/",getConfig());
-      //  console.log(response);
+      //  //console.log(response);
       if (response?.status === 200) {
-         //   console.log(response.data)
+         //   //console.log(response.data)
          return response.data
       }
    } catch (error) {
-      console.log(error)
+      //console.log(error)
       return false;
    }
 };

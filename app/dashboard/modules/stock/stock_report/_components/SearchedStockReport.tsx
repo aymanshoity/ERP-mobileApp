@@ -16,8 +16,8 @@ interface SearchedCurrentStockProps{
 const SearchedCurrentStock = ({route}:SearchedCurrentStockProps) => {
   const {searchedReport}=route.params ||{}
   const {searchReport}=route.params ||{}
-  console.log('hb');
-  console.log(searchedReport)
+  //console.log('hb');
+  //console.log(searchedReport)
   return (
     <View className='mb-[300px]'>
       

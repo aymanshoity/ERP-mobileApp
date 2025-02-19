@@ -29,8 +29,10 @@
         "expo-splash-screen",
         {
           "image": "./assets/images/LSERP.png",
-          "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "resizeMode": "cover",
+          "backgroundColor": "#ffffff",
+          "tabletImage": "./assets/images/LSERP.png",  
+          "phoneImage": "./assets/images/LSERP.png"  
         }
       ],
       ["expo-camera",

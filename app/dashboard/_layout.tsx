@@ -6,7 +6,10 @@ import { View } from 'react-native';
 const DashboardLayout = () => {
   return (
     <View className='flex-1'>
+    
       <BottomNavBarPro />
+     
+      
     </View>
   );
 };

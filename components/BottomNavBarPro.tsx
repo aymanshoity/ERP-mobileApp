@@ -29,6 +29,10 @@ const BottomNavBarPro = () => {
   return (
     <Tab.Navigator initialRouteName="dashboard_tab"  screenOptions={{tabBarStyle:{
       backgroundColor:'#1F2937',
+      position:'absolute',
+      bottom:0,
+      left: 0,
+      right: 0,
       height:55,
       zIndex:100,
       display:isKeyBoardVisible? 'none':'flex'

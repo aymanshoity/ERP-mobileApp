@@ -27,7 +27,7 @@ interface locationProps {
 
 }
 const SummaryCard = ({ outlet, index, animatedValue, currentIndex, prevIndex, dataLength, maxVisibleItems }: locationProps) => {
-  // console.log(outlet)
+  // //console.log(outlet)
   const [isLocationPressed, setLocationPressed] = useState(false)
   const [reload, setReload] = useState(false)
   const [outletList, setOutletList] = React.useState([]);
@@ -76,10 +76,10 @@ const SummaryCard = ({ outlet, index, animatedValue, currentIndex, prevIndex, da
     end: datetime,
     location: location.current,
   };
-  //  console.log('kk',todaysSalesReport)
+  //  //console.log('kk',todaysSalesReport)
   useEffect(() => {
     getSalesSummaryReport({ todaysSalesSummary: todaysSalesReport }).then(result => {
-      // console.log('kk',result)
+      // //console.log('kk',result)
       if (result !== undefined) {
         total_invoice.current = 0;
         total_sales.current = 0;
@@ -115,7 +115,7 @@ const SummaryCard = ({ outlet, index, animatedValue, currentIndex, prevIndex, da
       key="up"
       direction={Directions.UP}
       onHandlerStateChange={(ev) => {
-        // console.log('Gesture detected up:', ev.nativeEvent.state);
+        // //console.log('Gesture detected up:', ev.nativeEvent.state);
         if (ev.nativeEvent.state === State.END) {
           if (currentIndex.value > 0) {  // Prevent going before the first card
             animatedValue.value = withTiming((currentIndex.value -= 1));
@@ -128,7 +128,7 @@ const SummaryCard = ({ outlet, index, animatedValue, currentIndex, prevIndex, da
         key="down"
         direction={Directions.DOWN}
         onHandlerStateChange={(ev) => {
-          // console.log('Gesture detected down:', ev.nativeEvent.state);
+          // //console.log('Gesture detected down:', ev.nativeEvent.state);
           if (ev.nativeEvent.state === State.END) {
             if (currentIndex.value !== dataLength - 1) {  // Prevent going past the last card
               animatedValue.value = withTiming((currentIndex.value += 1));

@@ -22,20 +22,20 @@ type salesSummaryProps={
 
 export const getSalesSummaryReport  = async ({todaysSalesSummary}:salesSummaryProps) => {
    const {start,end,location}=todaysSalesSummary;
-   // console.log('hh')
-   // console.log(todaysSalesSummary)
+   // //console.log('hh')
+   // //console.log(todaysSalesSummary)
  
    try {
       const response = await Axios.get(`/api/order/invoices/?is_public=${
          userStore?.getState().userInfo?.Protected ? true : ""
         }&start=${start}&end=${end}&location=${location}`,getConfig());
-      // console.log(response);
+      // //console.log(response);
       if (response?.status === 200) {
          
          return response?.data
       }
    } catch (error) {
-       console.log(error);
+       //console.log(error);
       return false;
    }
 };

@@ -14,26 +14,25 @@ import AnimatedStackSummaryCard from './AnimatedStackSummaryCard'
 
 const DashboardContent = () => {
    const path = usePathname()
-     console.log('path', path)
+     //console.log('path', path)
      const navigation=useNavigation()
      
   return (
-   <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-   <View className='h-screen  bg-[#fafafa]'>
+   <KeyboardAvoidingView className='min-h-screen flex-1 pb-28' behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+   <View className=' bg-[#fafafa]'>
      <AppBar />
-     <ScrollView>
-     <View className='pt-8 px-8 my-44'>
+     
+     <View className='pt-8 px-8 mt-44'>
        <View className='h-fit w-full mb-36  '  style={styles.surface}  >
         {/* <Summary/> */}
         <AnimatedStackSummaryCard/>
         {/* <AnimatedStackCard/> */}
        </View>
-
-        {/* <View>
-         <ModuleList navigation={navigation} />
-       </View> */}
+       <ModuleList navigation={navigation} />
+       
+     
      </View> 
-     </ScrollView>
+     
     
 
 

@@ -41,7 +41,7 @@ const SearchEntryProduct = () => {
     pageno: 1,
     page_size: 10,
   })
-  // console.log(searchReport.current)
+  // //console.log(searchReport.current)
 
 
   // Function to format date in dd/mm/yyyy
@@ -52,7 +52,7 @@ const SearchEntryProduct = () => {
 
   const onConfirm = ({ startDate, endDate }) => {
     setOpen(false);
-    // console.log({ startDate: formatFormDate(startDate), endDate: formatFormDate(endDate) });
+    // //console.log({ startDate: formatFormDate(startDate), endDate: formatFormDate(endDate) });
     searchReport.current.start = formatFormDate(startDate)
     searchReport.current.end = formatFormDate(endDate)
     setRange({ startDate, endDate });
@@ -64,8 +64,8 @@ const SearchEntryProduct = () => {
     getAllLocationsPlain()
       .then(result => {
         if (result !== undefined) {
-          // console.log('hi')
-          // console.log(result)
+          // //console.log('hi')
+          // //console.log(result)
           setOutletList(result)
 
         }
@@ -74,13 +74,13 @@ const SearchEntryProduct = () => {
     getAllCategory()
       .then(result => {
         if (result !== undefined) {
-          // console.log(result)
+          // //console.log(result)
           setCategoryList(result)
         }
       })
       getAllContactMerchandiser()
       .then(result=>{
-        // console.log(result)
+        // //console.log(result)
         setSupplierList(result)
       })
   }, [])
@@ -115,7 +115,7 @@ const SearchEntryProduct = () => {
       .then(result => {
         if (result !== undefined) {
           setLoading(false)
-          console.log(result?.results?.length)
+          //console.log(result?.results?.length)
           navigation.navigate('searched_product_entry_report', { searchedReport: result, searchReport: searchReport.current })
         }
       })
@@ -137,7 +137,7 @@ const SearchEntryProduct = () => {
                 className='bg-white w-full p-3 rounded-sm'
                 onChangeText={(text) => {
                   searchReport.current.keyward = text
-                  // console.log(searchReport.current.keyward)
+                  // //console.log(searchReport.current.keyward)
                 }}
 
               />
@@ -157,7 +157,7 @@ const SearchEntryProduct = () => {
                   placeholder='Pick range'
                   className='bg-white w-full p-3 rounded-sm'
                   onChangeText={(dateRange) => {
-                    // console.log(format(dateRange, 'yyyy-MM-dd HH:mm:ss'))
+                    // //console.log(format(dateRange, 'yyyy-MM-dd HH:mm:ss'))
                     searchReport.current.start = formatFormDate(dateRange?.startDate)
                     searchReport.current.end = formatFormDate(dateRange?.endDate)
                   }}

@@ -84,7 +84,7 @@ const Summary = ({ outlet, index, actualIndex, setActualIndex }: locationProps) 
       ]
     }
   })
-  //  console.log(location)
+  //  //console.log(location)
   // const location = useRef(userStore.getState().userInfo?.profile.Office);
 useEffect(() => {
     value.value = withSpring(actualIndex, {
@@ -95,7 +95,7 @@ useEffect(() => {
   useEffect(() => {
     getAllAccount()
       .then(result => {
-        // console.log(result)
+        // //console.log(result)
         if (result !== undefined) {
           result.map((r) => {
             const arr = {
@@ -122,10 +122,10 @@ useEffect(() => {
     end: datetime,
     location: location.current,
   };
-  //  console.log('kk',todaysSalesReport)
+  //  //console.log('kk',todaysSalesReport)
   useEffect(() => {
     getSalesSummaryReport({ todaysSalesSummary: todaysSalesReport }).then(result => {
-      // console.log('kk',result)
+      // //console.log('kk',result)
       if (result !== undefined) {
         total_invoice.current = 0;
         total_sales.current = 0;

@@ -34,7 +34,7 @@ const RenderStockCard = ({ data, pageDetails }: RenderCardProps) => {
           setLoading(true)
           const nextPage=page+1;
           const updatedPageDetails={...pageDetails,pageno:nextPage}
-          // console.log(updatedPageDetails)
+          // //console.log(updatedPageDetails)
           getProductSearchResultforsales({ stockReport: updatedPageDetails })
             .then(result => {
               if (result !== undefined) {

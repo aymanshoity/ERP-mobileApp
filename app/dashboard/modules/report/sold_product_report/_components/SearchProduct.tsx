@@ -37,7 +37,7 @@ const SearchProducts
     pageno: 1,
     page_size: 10
   })
-  console.log(searchReport.current)
+  //console.log(searchReport.current)
 
 
   // Function to format date in dd/mm/yyyy
@@ -48,7 +48,7 @@ const SearchProducts
 
   const onConfirm = ({ startDate, endDate }) => {
     setOpen(false);
-    console.log({ startDate: formatFormDate(startDate), endDate: formatFormDate(endDate) });
+    //console.log({ startDate: formatFormDate(startDate), endDate: formatFormDate(endDate) });
     searchReport.current.start = formatFormDate(startDate)
     searchReport.current.end = formatFormDate(endDate)
     setRange({ startDate, endDate });
@@ -60,8 +60,8 @@ const SearchProducts
     getAllLocationsPlain()
       .then(result => {
         if (result !== undefined) {
-          // console.log('hi')
-          console.log(result)
+          // //console.log('hi')
+          //console.log(result)
           setOutletList(result)
         }
 
@@ -77,13 +77,13 @@ const SearchProducts
   ];
 
   const handleSearch = () => {
-    console.log(searchReport.current)
+    //console.log(searchReport.current)
     setLoading(true)
     getSoldProducts({ soldProductReport: searchReport.current })
       .then(result => {
         if(result !==undefined){
           setLoading(false)
-        // console.log(result)
+        // //console.log(result)
         navigation.navigate('searched_sold_product_report', { searchedReport: result ,searchReport:searchReport.current})
         }
       })
@@ -105,7 +105,7 @@ const SearchProducts
                 className='bg-white w-full p-3 rounded-sm'
                 onChangeText={(text) => {
                   searchReport.current.keyward = text
-                  // console.log(searchReport.current.keyward)
+                  // //console.log(searchReport.current.keyward)
                 }}
 
               />
@@ -125,7 +125,7 @@ const SearchProducts
                 placeholder='Pick range'
                 className='bg-white w-full p-3 rounded-sm'
                 onChangeText={(dateRange) => {
-                  // console.log(format(dateRange, 'yyyy-MM-dd HH:mm:ss'))
+                  // //console.log(format(dateRange, 'yyyy-MM-dd HH:mm:ss'))
                   searchReport.current.start = format(dateRange?.startDate, 'yyyy-MM-dd HH:mm:ss')
                   searchReport.current.end = format(dateRange?.endDate, 'yyyy-MM-dd HH:mm:ss')
                 }}

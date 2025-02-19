@@ -16,7 +16,7 @@ const RenderProductEntryCard = ({ data, pageDetails }: RenderCardProps) => {
   const [page, setPage] = React.useState(pageDetails?.pageno || 0);
   const [pageSize] = React.useState(pageDetails?.page_size || 10)
  
-  console.log(entryData?.length)
+  //console.log(entryData?.length)
   return (
     <View className='text-[#635757]'>
 

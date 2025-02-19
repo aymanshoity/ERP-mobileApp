@@ -27,13 +27,13 @@ type salesReportProps={
 
 export const getSalesReportP = async ({salesReport}:salesReportProps) => {
    const { keyward,start,end,location,status,pageno,page_size}=salesReport;
-   console.log(pageno)
+   //console.log(pageno)
    try {
       const response = await Axios.get(`/api/order/invoicesP/?keyward=${keyward}&start=${start}&end=${end}&invoice_number=&delivery_date=&Payment_method=&status=${status}&contact=&location=${location}&account=&page=${pageno}&page_size=${page_size}`,getConfig());
-      //  console.log(response);
+      //  //console.log(response);
       if (response?.status === 200) {
-         // console.log('kkk')
-         // console.log(response?.data?.results)
+         // //console.log('kkk')
+         // //console.log(response?.data?.results)
          return response?.data
       }
    } catch (error) {

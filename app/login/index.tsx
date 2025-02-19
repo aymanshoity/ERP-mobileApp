@@ -21,11 +21,13 @@ const LoginPage = () => {
     setLoading(true)
     signIn(data)
    .then(result=>{
-      // console.log(result)
+      // //console.log(result)
       if(result !== false){
         dispatch(login(result))
         setLoading(false)
         router.push({pathname:'/(dashboard)'})
+      }else{
+        setLoading(false)
       }
       
    })
@@ -59,7 +61,7 @@ const LoginPage = () => {
 
                   render={({ field: { onChange, onBlur, value } }) => (
                     <TextInput
-                      defaultValue='admin@theicthub.com '
+                      defaultValue='admin@theicthub.com'
                       placeholder='Enter your email'
                       className='bg-white w-full p-2 rounded-sm'
                       onChangeText={onChange}

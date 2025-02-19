@@ -16,8 +16,8 @@ interface SearchedProductEntryReportProps{
 const SearchedProductEntryReport = ({route}:SearchedProductEntryReportProps) => {
   const {searchedReport}=route.params ||{}
   const {searchReport}=route.params ||{}
-  console.log('hb');
-  console.log(searchedReport)
+  //console.log('hb');
+  //console.log(searchedReport)
 
 
   return (

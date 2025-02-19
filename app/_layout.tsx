@@ -1,10 +1,10 @@
-import { View ,Text, Image,SafeAreaView} from "react-native";
+import { View, Text, Image, SafeAreaView } from "react-native";
 import '../global.css'
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from "react";
 import { router, Slot, usePathname } from "expo-router";
-import {Provider, useSelector} from 'react-redux'
-import {persistor, RootState, userStore} from '../redux/store/store'
+import { Provider, useSelector } from 'react-redux'
+import { persistor, RootState, userStore } from '../redux/store/store'
 import { PersistGate } from "redux-persist/integration/react";
 import { PaperProvider } from 'react-native-paper';
 import { AuthNavigation } from "@/components/AuthNavigation";
@@ -14,24 +14,24 @@ import { AuthNavigation } from "@/components/AuthNavigation";
 
 
 export default function RootLayout() {
-  const path=usePathname().includes('/login')
-  const [isSplashScreenVisible,setSplashScreenVisible]=useState(true)
-  useEffect(()=>{
-    const showSplashScreen=async()=>{
+  const path = usePathname().includes('/login')
+  const [isSplashScreenVisible, setSplashScreenVisible] = useState(true)
+  useEffect(() => {
+    const showSplashScreen = async () => {
       await SplashScreen.preventAutoHideAsync()
-      
-      setTimeout(async()=>{
+
+      setTimeout(async () => {
         setSplashScreenVisible(false)
         await SplashScreen.hideAsync()
-        
-         
-      },3000)
+
+
+      }, 3000)
     }
     showSplashScreen()
-    
-  },[])
 
- 
+  }, [])
+
+
 
   if (isSplashScreenVisible) {
     // Render the splash screen manually
@@ -40,23 +40,20 @@ export default function RootLayout() {
         <Image className="w-full h-full"
           source={require("../assets/images/LSERP.png")}
           resizeMode="center"
-          
+
         />
       </SafeAreaView>
     );
   }
-   
+
+
   return (
-    <Provider store={userStore}>  
-    <PersistGate  persistor={persistor}>
-    <PaperProvider>
-      
-      <AuthNavigation/>
-   
-    </PaperProvider>
-   
-    </PersistGate>
-     
+    <Provider store={userStore}>
+      <PersistGate persistor={persistor}>
+        <PaperProvider>
+          <AuthNavigation />
+        </PaperProvider>
+      </PersistGate>
     </Provider>
   );
 }

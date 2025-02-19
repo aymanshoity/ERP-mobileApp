@@ -18,7 +18,7 @@ export const getAllContactMerchandiser  = async () => {
   
    try {
       const response = await Axios.get(`/api/contact/contact/?Type=Supplier`,getConfig());
-      //  console.log(response);
+      //  //console.log(response);
       if (response?.status === 200) {
         
          return response?.data

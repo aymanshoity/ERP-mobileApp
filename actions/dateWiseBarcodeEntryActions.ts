@@ -28,10 +28,10 @@ const getConfig = () => {
 
 export const getFilteredEntry  = async ({productEntryReport}:barcodeEntryReportProps) => {
    const { keyward,location,start,end,category,marchand,page_size,pageno}=productEntryReport;
-   console.log('root',page_size)
+   //console.log('root',page_size)
    try {
       const response = await Axios.get(`/api/product/productentryledger/?start=${start}&end=${end}&page=${pageno}&page_size=${page_size}&ProductLocation__Warehouse__id=${location}&ProductLocation__ProductDetails__Merchandiser__id=${marchand}&ProductLocation__ProductDetails__Category__id=${category}&keyword=${keyward}`,getConfig());
-      //  console.log(response);
+      //  //console.log(response);
       if (response?.status === 200) {
         
          return response.data

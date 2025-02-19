@@ -27,7 +27,7 @@ const ScanBarcode: React.FC = () => {
       return <Text>Requesting camera permission...</Text>;
    }
 
-   console.log(permission?.granted)
+   //console.log(permission?.granted)
 
    return (
       <View className="flex-1 items-center justify-center gap-5 bg-black">
@@ -39,15 +39,15 @@ const ScanBarcode: React.FC = () => {
             facing="back"
             barcodeScannerSettings={{ barcodeTypes: ["code128", "ean13", "upcA"] }}
             onBarcodeScanned={(data) => {
-               console.log('data', data?.data)
+               //console.log('data', data?.data)
                if (data?.data) {
                   searchReport.current.keyward = data?.data
-                  console.log(searchReport.current)
+                  //console.log(searchReport.current)
                   getProductSearchResultforsales({ stockReport: searchReport.current })
                      .then(result => {
                         if (result !== undefined) {
                            setLoading(false)
-                           // console.log(result)
+                           // //console.log(result)
                            navigation.navigate('scanned_product', { searchedReport: result, searchReport: searchReport.current })
                         }
                      })

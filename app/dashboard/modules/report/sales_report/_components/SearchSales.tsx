@@ -45,7 +45,7 @@ const SearchSales = () => {
     pageno: 1,
     page_size: 10
   })
-  console.log(searchReport.current)
+   //console.log(searchReport.current)
 
 
   // Function to format date in dd/mm/yyyy
@@ -56,7 +56,7 @@ const SearchSales = () => {
 
   const onConfirm = ({ startDate, endDate }) => {
     setOpen(false);
-    console.log({ startDate: formatFormDate(startDate), endDate: formatFormDate(endDate) });
+     //console.log({ startDate: formatFormDate(startDate), endDate: formatFormDate(endDate) });
     searchReport.current.start = formatFormDate(startDate)
     searchReport.current.end = formatFormDate(endDate)
     setRange({ startDate, endDate });
@@ -68,8 +68,8 @@ const SearchSales = () => {
     getAllLocationsPlain()
       .then(result => {
         if (result !== undefined) {
-          // console.log('hi')
-          console.log(result)
+           //console.log('hi')
+           //console.log(result)
           setOutletList(result)
         }
 
@@ -102,7 +102,7 @@ const SearchSales = () => {
       .then(result => {
         if (result !== undefined) {
           setLoading(false)
-          // console.log(result)
+          // //console.log(result)
           navigation.navigate('searched_sale_report', { searchedReport: result, searchReport: searchReport.current })
         }
       })
@@ -112,8 +112,8 @@ const SearchSales = () => {
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <ScrollView keyboardShouldPersistTaps='handled' className='bg-white h-full p-5 mb-28'>
 
-        <Text className='text-center mb-8 text-xl text- font-semibold'>Search Sales Report</Text>
-        <View className=' bg-zinc-100 p-5 '>
+        {/* <Text className='text-center mb-8 text-xl text- font-semibold'>Search Sales Report</Text> */}
+        <View className=' bg-zinc-100 p-5 mt-20'>
           {/* Keyword */}
           <View className='mb-4'>
             <View className='flex flex-col justify-center items-start gap-2 mb-1'>
@@ -124,7 +124,7 @@ const SearchSales = () => {
                 className='bg-white w-full p-3 rounded-sm'
                 onChangeText={(text) => {
                   searchReport.current.keyward = text
-                  // console.log(searchReport.current.keyward)
+                  // //console.log(searchReport.current.keyward)
                 }}
 
               />
@@ -144,7 +144,7 @@ const SearchSales = () => {
                   placeholder='Pick range'
                   className='bg-white w-full p-3 rounded-sm'
                   onChangeText={(dateRange) => {
-                    // console.log(format(dateRange, 'yyyy-MM-dd HH:mm:ss'))
+                    // //console.log(format(dateRange, 'yyyy-MM-dd HH:mm:ss'))
                     searchReport.current.start = formatFormDate(dateRange?.startDate)
                     searchReport.current.end = formatFormDate(dateRange?.endDate)
                   }}

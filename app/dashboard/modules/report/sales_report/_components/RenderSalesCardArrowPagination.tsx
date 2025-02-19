@@ -50,9 +50,9 @@ const RenderSalesCard = ({ data, pageDetails }: RenderCardProps) => {
               getSalesReportP({ salesReport: updatedPageDetails })
                 .then(result => {
                   if (result !== undefined) {
-                    // console.log('gg')
+                    // //console.log('gg')
                     setLoading(false)
-                    //  console.log(result?.r)
+                    //  //console.log(result?.r)
                     setSalesData(result?.results || [])
 
                   }
