@@ -22,8 +22,8 @@ const DashboardContent = () => {
    <View className=' bg-[#fafafa]'>
      <AppBar />
      
-     <View className='pt-8 px-8 mt-44'>
-       <View className='h-fit w-full mb-36  '  style={styles.surface}  >
+     <View className='pt-2 px-8 mt-44'>
+       <View className='h-fit w-full mb-36'  style={styles.surface}  >
         {/* <Summary/> */}
         <AnimatedStackSummaryCard/>
         {/* <AnimatedStackCard/> */}

@@ -27,7 +27,7 @@ const BottomNavBarPro = () => {
       }
    },[])
   return (
-    <Tab.Navigator initialRouteName="dashboard_tab"  screenOptions={{tabBarStyle:{
+    <Tab.Navigator  initialRouteName="dashboard_tab"  screenOptions={{tabBarStyle:{
       backgroundColor:'#1F2937',
       position:'absolute',
       bottom:0,

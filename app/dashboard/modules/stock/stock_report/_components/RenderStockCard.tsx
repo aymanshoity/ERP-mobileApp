@@ -24,6 +24,7 @@ const RenderStockCard = ({ data, pageDetails }: RenderCardProps) => {
         keyExtractor={(item) => item?.id}
         renderItem={({ item }) => (
           <TouchableOpacity className='bg-zinc-200 border-b border-zinc-400 w-full  p-5'>
+            <Text>{item?.id}</Text>
             <View className='flex flex-row justify-between items-center'><Text className='text-lg font-semibold'>{item?.title}-{item?.product_code	}</Text><Text className='font-semibold'>Qty. {item?.quantity}</Text></View>
             <View className='flex flex-row justify-between items-center'><Text className=''>{item?.category}</Text><Text className='font-semibold text-red-500'>{item?.Warehouse_name }</Text></View>
             <View className='flex flex-row justify-between items-center'><Text className=''>{item?.Attribute_details}</Text><Text className=''>{item?.selling_price} BDT</Text></View>

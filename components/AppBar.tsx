@@ -23,7 +23,7 @@ const AppBar= () => {
            
                
             
-            <TouchableOpacity className='border dark:border-white rounded-full'   onPress={handleLogout}>
+            <TouchableOpacity className=' dark:border-white rounded-full'   onPress={handleLogout}>
                <Avatar.Image  size={36} source={require('../assets/images/chuppu.jpg')} />
             </TouchableOpacity>
 

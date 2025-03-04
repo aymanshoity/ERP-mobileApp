@@ -7,34 +7,29 @@ interface ModuleListProps{
 }
 const ModuleList: React.FC<ModuleListProps> = ({navigation}) => {
   return (
-    <ScrollView  showsVerticalScrollIndicator={false}>
+    <ScrollView  contentContainerStyle={{paddingBottom:350}}  showsVerticalScrollIndicator={false}>
     
-      <View className='my-4 border border-[#f5f5f5]  rounded-lg p-2 '>
-         <Text className='mb-5'>Stock</Text>
+      <View className='my-3 border border-[#f5f5f5]  rounded-lg p-2 '>
+         <Text className='mb-3'>Stock</Text>
          <View >
          <SubModuleList navigation={navigation} module={'stock'}/>
          </View>
 
       </View>
-      <View className='my-4 border border-[#f5f5f5]  rounded-lg p-2 '>
-         <Text className='mb-5'>Reports</Text>
+      <View className='my-3 border border-[#f5f5f5]  rounded-lg p-2 '>
+         <Text className='mb-3'>Reports</Text>
          <View >
          <SubModuleList navigation={navigation} module={'report'}/>
          </View>
 
       </View>
-      <View className='my-4 border border-[#f5f5f5]  rounded-lg p-2 '>
-         <Text className='mb-5'>CRM</Text>
+      <View className='my-3 border border-[#f5f5f5]  rounded-lg p-2 '>
+         <Text className='mb-3'>CRM</Text>
          <View >
          <SubModuleList navigation={navigation} module={'report'}/>
          </View>
 
-      </View>
-      
-     
-     
-     
-      
+      </View>    
     </ScrollView>
   )
 }

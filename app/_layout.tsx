@@ -36,8 +36,8 @@ export default function RootLayout() {
   if (isSplashScreenVisible) {
     // Render the splash screen manually
     return (
-      <SafeAreaView className="flex-1 justify-center items-center h-full bg-[#fafafa]">
-        <Image className="w-full h-full"
+      <SafeAreaView className="flex-1 justify-center items-center h-full bg-[#1f2937]">
+        <Image className="w-full h-full "
           source={require("../assets/images/LSERP.png")}
           resizeMode="center"
 
