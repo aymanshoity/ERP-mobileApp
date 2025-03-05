@@ -65,6 +65,7 @@ const SearchStock = () => {
 
   const handleSearch = () => {
     setLoading(true);
+    console.log(searchReport.current);
     getProductSearchResultforsales({ stockReport: searchReport.current })
       .then(result => {
         if (result) {

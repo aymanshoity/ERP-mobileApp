@@ -19,7 +19,8 @@ const SearchedCurrentStock = ({route}:SearchedCurrentStockProps) => {
   //console.log('hb');
   //console.log(searchedReport)
   return (
-    <View className='flex-1 mb-20'>
+    
+    <View className='flex-1 mb-[250px]'>
       
       <StockReportSummary data={searchedReport}/>
       <RenderStockCard pageDetails={searchReport} data={searchedReport}/>

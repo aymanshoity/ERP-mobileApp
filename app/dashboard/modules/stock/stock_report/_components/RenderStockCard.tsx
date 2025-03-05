@@ -24,7 +24,7 @@ const RenderStockCard = ({ data, pageDetails }: RenderCardProps) => {
         keyExtractor={(item) => item?.id}
         renderItem={({ item }) => (
           <TouchableOpacity className='bg-zinc-200 border-b border-zinc-400 w-full  p-5'>
-            <Text>{item?.id}</Text>
+            {/* <Text>{item?.id}</Text> */}
             <View className='flex flex-row justify-between items-center'><Text className='text-lg font-semibold'>{item?.title}-{item?.product_code	}</Text><Text className='font-semibold'>Qty. {item?.quantity}</Text></View>
             <View className='flex flex-row justify-between items-center'><Text className=''>{item?.category}</Text><Text className='font-semibold text-red-500'>{item?.Warehouse_name }</Text></View>
             <View className='flex flex-row justify-between items-center'><Text className=''>{item?.Attribute_details}</Text><Text className=''>{item?.selling_price} BDT</Text></View>
@@ -32,6 +32,7 @@ const RenderStockCard = ({ data, pageDetails }: RenderCardProps) => {
           </TouchableOpacity>
         )}
         onEndReached={() => {
+         if(stockData.length>4){
           setLoading(true)
           const nextPage=page+1;
           const updatedPageDetails={...pageDetails,pageno:nextPage}
@@ -45,6 +46,7 @@ const RenderStockCard = ({ data, pageDetails }: RenderCardProps) => {
 
               }
             })
+         }
         }}
         onEndReachedThreshold={0.1}
 
@@ -55,7 +57,7 @@ const RenderStockCard = ({ data, pageDetails }: RenderCardProps) => {
             </View>)
           }
         }
-        ListHeaderComponent={<Text className='text-center p-2'>Stock List {data?.count}</Text>}
+        // ListHeaderComponent={<Text className='text-center p-2'>Category Stock {data?.count}</Text>}
       />
 
     </View>
