@@ -30,9 +30,8 @@
         {
           "image": "./assets/images/LSERP.png",
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff",
-          "tabletImage": "./assets/images/LSERP_tab.png",  
-          "phoneImage": "./assets/images/LSERP.png"  
+          "backgroundColor": "#1f2937"
+         
         }
       ],
       ["expo-camera",

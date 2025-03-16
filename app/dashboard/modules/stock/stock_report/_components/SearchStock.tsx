@@ -125,7 +125,7 @@ const SearchStock = () => {
           </View>
 
           {/* Search Button */}
-          <TouchableOpacity className='mb-4'>
+          <TouchableOpacity >
             <Button title="Search" onPress={handleSearch} />
           </TouchableOpacity>
 

@@ -201,7 +201,7 @@ const SearchSales = () => {
             </View>
 
             {/* Search Button */}
-            <TouchableOpacity className='mb-4'>
+            <TouchableOpacity >
               <Button title="Search" onPress={handleSearch} />
             </TouchableOpacity>
             {/* <Button title='move' onPress={()=>navigation.navigate('indicator')}/> */}

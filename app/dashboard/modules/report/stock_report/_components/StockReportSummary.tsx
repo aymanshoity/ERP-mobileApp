@@ -9,13 +9,10 @@ const StockReportSummary = ({data}:SearchedSaleReportSummaryProps) => {
    
   return (
     <View className='p-5'>
-      <Text>Summary</Text>
-      <View className='flex flex-row justify-between items-center'><Text>Invoices:</Text><Text>{data?.count}</Text></View>
-      <View className='flex flex-row justify-between items-center'><Text>Bill:</Text><Text>{data?.count}</Text></View>
-      <View className='flex flex-row justify-between items-center'><Text>Sales Discount:</Text><Text>{data?.count}</Text></View>
-      <View className='flex flex-row justify-between items-center'><Text>Product Discount:</Text><Text>{data?.count}</Text></View>
-      <View className='flex flex-row justify-between items-center'><Text>Payment:</Text><Text>{data?.count}</Text></View>
-   
+      <Text className='text-lg font-semibold underline'>Summary</Text>
+      <View className='flex flex-row justify-between items-center'><Text>Total Quantity:</Text><Text>{data?.total_quantity}</Text></View>
+      <View className='flex flex-row justify-between items-center'><Text>Total Price ( BDT):</Text><Text>{data?.total_selling_price.toLocaleString('en-IN') }</Text></View>
+      <View className='flex flex-row justify-between items-center'><Text>List Count:</Text><Text>{data?.count}</Text></View>
       
     </View>
   )

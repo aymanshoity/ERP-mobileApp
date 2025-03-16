@@ -27,13 +27,13 @@ export const getSoldProducts  = async ({soldProductReport}:soldProductReportProp
  
    try {
       const response = await Axios.get(`/api/order/solditems/?keyward=${keyward}&start=${start}&end=${end}&&invoice__location__id=${location}`,getConfig());
-      // //console.log(response);
+      console.log(response);
       if (response?.status === 200) {
          
          return response?.data
       }
    } catch (error) {
-      //console.log(error);
+      console.log(error);
       return false;
    }
 };

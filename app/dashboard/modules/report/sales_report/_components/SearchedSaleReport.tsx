@@ -20,7 +20,7 @@ const SearchedSaleReport = ({route}:SearchedSaleReportProps) => {
 
 
   return (
-    <View className='pb-[250px] flex-1'>
+    <View className='mb-[200px] flex-1'>
       {searchedReport?.results.length==0 &&
             <View className='flex-1 justify-center items-center  '>
                 <Icon name='files-o' color='#D1D5DB' size={64}/>

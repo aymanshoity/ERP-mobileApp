@@ -9,13 +9,8 @@ const SoldProductReportSummary = ({data}:SearchedSoldProductReportSummaryProps) 
    
   return (
     <View className='p-5'>
-      <Text>Summary</Text>
-      <View className='flex flex-row justify-between items-center'><Text>Total:</Text><Text>{data?.count}</Text></View>
-      {/* <View className='flex flex-row justify-between items-center'><Text>Bill:</Text><Text>{data?.count}</Text></View>
-      <View className='flex flex-row justify-between items-center'><Text>Sales Discount:</Text><Text>{data?.count}</Text></View>
-      <View className='flex flex-row justify-between items-center'><Text>Product Discount:</Text><Text>{data?.count}</Text></View>
-      <View className='flex flex-row justify-between items-center'><Text>Payment:</Text><Text>{data?.count}</Text></View>
-    */}
+      <Text className='text-lg font-semibold underline'>Summary</Text>
+      <View className='flex flex-row justify-between items-center'><Text>Total Sold Products:</Text><Text>{data?.length}</Text></View>
       
     </View>
   )

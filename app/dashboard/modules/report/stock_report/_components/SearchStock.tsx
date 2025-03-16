@@ -18,18 +18,19 @@ type stockReport = {
 };
 
 const SearchStock = () => {
- 
+
   const [outletList, setOutletList] = React.useState([]);
   const [loading, setLoading] = React.useState(false);
   const navigation = useNavigation()
-const user = useSelector((state) => state?.userInfo)
+  const user = useSelector((state) => state?.userInfo)
   let searchReport = useRef({
     keyward: ' ',
     location: '',
+    category:'',
     pageno: 1,
-    page_size: 10
+    page_size: 10,
   })
-  // //console.log(searchReport.current)
+    // //console.log(searchReport.current)
 
 
     ;
@@ -46,7 +47,7 @@ const user = useSelector((state) => state?.userInfo)
       })
   }, [])
 
-  
+
   const Outlets = [
     { label: 'All', value: '' },
     ...outletList?.map((outlet) =>
@@ -58,10 +59,10 @@ const user = useSelector((state) => state?.userInfo)
     setLoading(true)
     getProductSearchResultforsales({ stockReport: searchReport.current })
       .then(result => {
-        if(result !==undefined){
+        if (result !== undefined) {
           setLoading(false)
-        // //console.log(result)
-        navigation.navigate('searched_stock_report', { searchedReport: result ,searchReport:searchReport.current})
+          // //console.log(result)
+          navigation.navigate('searched_stock_report', { searchedReport: result, searchReport: searchReport.current })
         }
       })
   };
@@ -70,8 +71,8 @@ const user = useSelector((state) => state?.userInfo)
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <ScrollView keyboardShouldPersistTaps='handled' className='bg-white h-full p-5 mb-28'>
 
-        <Text className='text-center mb-8 text-xl text- font-semibold'>Search Sales Report</Text>
-        <View className=' bg-zinc-100 p-5 '>
+        {/* <Text className='text-center mb-8 text-xl text- font-semibold'>Search Sales Report</Text> */}
+        <View className=' bg-zinc-100 p-5 mt-20'>
           {/* Keyword */}
           <View className='mb-4'>
             <View className='flex flex-col justify-center items-start gap-2 mb-1'>
@@ -88,39 +89,39 @@ const user = useSelector((state) => state?.userInfo)
               />
 
             </View>
-        
-          {/* Outlet */}
-          <View className='mb-4'>
-            <View className='flex flex-col justify-center items-start gap-2 mb-1'>
-              <Text>Outlet:</Text>
-              
-                  <Dropdown
-                    style={{ width: '100%', backgroundColor: '#fafafa', padding: 10 }}
-                    data={Outlets}
-                    maxHeight={300}
-                    labelField="label"
-                    valueField="value"
-                    searchPlaceholder="Search..."
-                    onChange={(text) => searchReport.current.location=text.value}
-                    value={searchReport.current.location}
 
-                  />
-              
+            {/* Outlet */}
+            <View className='mb-4'>
+              <View className='flex flex-col justify-center items-start gap-2 mb-1'>
+                <Text>Outlet:</Text>
+
+                <Dropdown
+                  style={{ width: '100%', backgroundColor: '#fafafa', padding: 10 }}
+                  data={Outlets}
+                  maxHeight={300}
+                  labelField="label"
+                  valueField="value"
+                  searchPlaceholder="Search..."
+                  onChange={(text) => searchReport.current.location = text.value}
+                  value={searchReport.current.location}
+
+                />
+
+              </View>
+
             </View>
-           
+
+            {/* Search Button */}
+            <TouchableOpacity className=''>
+              <Button title="Search" onPress={handleSearch} />
+            </TouchableOpacity>
+            {/* <Button title='move' onPress={()=>navigation.navigate('indicator')}/> */}
           </View>
 
-          {/* Search Button */}
-          <TouchableOpacity className='mb-4'>
-            <Button title="Search" onPress={handleSearch} />
-          </TouchableOpacity>
-          {/* <Button title='move' onPress={()=>navigation.navigate('indicator')}/> */}
-        </View>
+          {/* DatePicker Modal */}
 
-        {/* DatePicker Modal */}
-       
-        {loading && (<CustomLoader visible={loading} />)}
-</View>
+          {loading && (<CustomLoader visible={loading} />)}
+        </View>
       </ScrollView>
 
     </KeyboardAvoidingView>

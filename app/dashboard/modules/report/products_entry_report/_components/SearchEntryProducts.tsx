@@ -34,12 +34,12 @@ const SearchEntryProduct = () => {
   let searchReport = useRef({
     start: '',
     end: '',
-    keyward: ' ',
+    keyward: '',
     category: '',
     marchand: '',
     location: user?.profile?.branch?.is_outlet ? user?.profile?.branch.id : '',
     pageno: 1,
-    page_size: 10,
+    page_size: 100000000,
   })
   // //console.log(searchReport.current)
 
@@ -125,8 +125,8 @@ const SearchEntryProduct = () => {
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <ScrollView keyboardShouldPersistTaps='handled' className='bg-white h-full p-5 mb-28'>
 
-        <Text className='text-center mb-8 text-xl text- font-semibold'>Search Sales Report</Text>
-        <View className=' bg-zinc-100 p-5 '>
+        {/* <Text className='text-center mb-8 text-xl text- font-semibold'>Search Sales Report</Text> */}
+        <View className=' bg-zinc-100 p-5 mt-20'>
           {/* Keyword */}
           <View className='mb-4'>
             <View className='flex flex-col justify-center items-start gap-2 mb-1'>
@@ -235,7 +235,7 @@ const SearchEntryProduct = () => {
             </View>
 
             {/* Search Button */}
-            <TouchableOpacity className='mb-4'>
+            <TouchableOpacity >
               <Button title="Search" onPress={handleSearch} />
             </TouchableOpacity>
             {/* <Button title='move' onPress={()=>navigation.navigate('indicator')}/> */}

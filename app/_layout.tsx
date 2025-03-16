@@ -39,7 +39,7 @@ export default function RootLayout() {
       <SafeAreaView className="flex-1 justify-center items-center h-full bg-[#1f2937]">
         <Image className="w-full h-full "
           source={require("../assets/images/LSERP.png")}
-          resizeMode="center"
+          resizeMode="contain"
 
         />
       </SafeAreaView>

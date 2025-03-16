@@ -26,10 +26,10 @@ const RenderSoldProductCard = ({ data, pageDetails }: RenderCardProps) => {
         keyExtractor={(item) => item?.id}
         renderItem={({ item }) => (
           <TouchableOpacity className='bg-zinc-200 border-b border-zinc-400 w-full  p-5'>
-            <View className='flex flex-row justify-between items-center'><Text className='text-lg font-semibold'>Inv No. {item?.Invoice_no}</Text><Text className='font-semibold'>{item?.price*item?.quantity} BDT</Text></View>
+            <View className='flex flex-row justify-between items-center'><Text className='text-lg font-semibold'>Inv No. {item?.Invoice_no}</Text><Text className='font-semibold'>{(item?.price*item?.quantity).toLocaleString('en-IN')} BDT</Text></View>
              <View className='flex flex-row justify-between items-center'><Text className=''>{item?.main_category}</Text><Text className='font-semibold'>{dayjs(item?.issue_date).format('DD MMM, YYYY')}</Text></View>
-           <View className='flex flex-row gap-5 items-center'><Text className=''>Size:{item.Details.split("--").length >1? item.Details.split("--")[1]:''}</Text><Text className=''>Qty. {item?.quantity}</Text></View>
-            <View className='flex flex-row justify-between items-center'></View>
+           <View className='flex flex-row gap-5 items-center justify-between'><Text className=''>Size:{item.Details.split("--").length >1? item.Details.split("--")[1]:''}</Text><Text className=''>Qty. {item?.quantity}</Text></View>
+            {/* <View className='flex flex-row justify-between items-center'></View> */}
           </TouchableOpacity>
         )}
        

@@ -83,8 +83,8 @@ const SearchProducts
       .then(result => {
         if(result !==undefined){
           setLoading(false)
-        // //console.log(result)
-        navigation.navigate('searched_sold_product_report', { searchedReport: result ,searchReport:searchReport.current})
+        console.log(result)
+         navigation.navigate('searched_sold_product_report', { searchedReport: result ,searchReport:searchReport.current})
         }
       })
   };
@@ -93,8 +93,8 @@ const SearchProducts
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <ScrollView keyboardShouldPersistTaps='handled' className='bg-white h-full p-5 mb-28'>
 
-        <Text className='text-center mb-8 text-xl text- font-semibold'>Search Sold Product Report</Text>
-        <View className=' bg-zinc-100 p-5 '>
+        {/* <Text className='text-center mb-8 text-xl text- font-semibold'>Search Sold Product Report</Text> */}
+        <View className=' bg-zinc-100 p-5 mt-20'>
           {/* Keyword */}
           <View className='mb-4'>
             <View className='flex flex-col justify-center items-start gap-2 mb-1'>
