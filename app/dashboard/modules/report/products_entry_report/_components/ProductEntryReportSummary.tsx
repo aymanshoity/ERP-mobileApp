@@ -9,7 +9,7 @@ const ProductEntryReportSummary = ({data}:SearchedProductEntryReportSummaryProps
    
   return (
     <View className='p-5'>
-      <Text>Summary</Text>
+      <Text className='text-lg underline font-semibold'>Summary</Text>
       <View className='flex flex-row justify-between items-center'><Text>Total Quantity:</Text><Text>{data?.results?.reduce((acc, item) => acc + item.quantity, 0)}</Text></View>
 
    

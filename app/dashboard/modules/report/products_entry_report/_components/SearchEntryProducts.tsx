@@ -37,12 +37,12 @@ const SearchEntryProduct = () => {
     keyward: '',
     category: '',
     marchand: '',
-    location: user?.profile?.branch?.is_outlet ? user?.profile?.branch.id : '',
+    location:  '',
     pageno: 1,
-    page_size: 100000000,
+    page_size: 20000,
   })
   // //console.log(searchReport.current)
-
+// user?.profile?.branch?.is_outlet ? user?.profile?.branch.id :
 
   // Function to format date in dd/mm/yyyy
 
@@ -111,7 +111,9 @@ const SearchEntryProduct = () => {
 
   const handleSearch = () => {
     setLoading(true)
-    getFilteredEntry({ productEntryReport: searchReport.current })
+    if(searchReport?.current.start !="" ||searchReport?.current.end !=""||searchReport?.current.keyward !="" ){
+      console.log(typeof(searchReport.current.keyward))
+      getFilteredEntry({ productEntryReport: searchReport.current })
       .then(result => {
         if (result !== undefined) {
           setLoading(false)
@@ -119,6 +121,7 @@ const SearchEntryProduct = () => {
           navigation.navigate('searched_product_entry_report', { searchedReport: result, searchReport: searchReport.current })
         }
       })
+    }
   };
 
   return (
@@ -170,7 +173,7 @@ const SearchEntryProduct = () => {
             </View>
 
             {/* Status */}
-            <View className='mb-4'>
+            {/* <View className='mb-4'>
               <View className='flex flex-col justify-center items-start gap-2 mb-1'>
                 <Text>Category:</Text>
 
@@ -191,7 +194,7 @@ const SearchEntryProduct = () => {
 
               </View>
 
-            </View>
+            </View> */}
 
             {/* Outlet */}
             <View className='mb-4'>
@@ -214,7 +217,7 @@ const SearchEntryProduct = () => {
 
             </View>
             {/* Supplier */}
-            <View className='mb-4'>
+            {/* <View className='mb-4'>
               <View className='flex flex-col justify-center items-start gap-2 mb-1'>
                 <Text>Supplier:</Text>
 
@@ -232,7 +235,7 @@ const SearchEntryProduct = () => {
 
               </View>
 
-            </View>
+            </View> */}
 
             {/* Search Button */}
             <TouchableOpacity >

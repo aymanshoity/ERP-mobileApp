@@ -16,7 +16,7 @@ const RenderProductEntryCard = ({ data, pageDetails }: RenderCardProps) => {
   const [page, setPage] = React.useState(pageDetails?.pageno || 0);
   const [pageSize] = React.useState(pageDetails?.page_size || 10)
  
-  //console.log(entryData?.length)
+  console.log(pageDetails)
   return (
     <View className='text-[#635757]'>
 
@@ -34,6 +34,7 @@ const RenderProductEntryCard = ({ data, pageDetails }: RenderCardProps) => {
           </TouchableOpacity>
         )}
         onEndReached={() => {
+          if(entryData>4){
           setLoading(true)
           const nextPage=page+1;
           const updatedPageDetails={...pageDetails,pageno:nextPage}
@@ -46,6 +47,7 @@ const RenderProductEntryCard = ({ data, pageDetails }: RenderCardProps) => {
 
               }
             })
+          }
         }}
         onEndReachedThreshold={0.1}
 
@@ -56,7 +58,7 @@ const RenderProductEntryCard = ({ data, pageDetails }: RenderCardProps) => {
             </View>)
           }
         }
-        ListHeaderComponent={<Text className='text-center p-2'> {dayjs(pageDetails.start).format('DD MMM,YYYY')} - {dayjs(pageDetails.end).format('DD MMM,YYYY')}</Text>}
+        ListHeaderComponent={pageDetails?.start !=="" || pageDetails?.end !==""  && <Text className='text-center p-2'> {dayjs(pageDetails.start).format('DD MMM,YYYY')} - {dayjs(pageDetails.end).format('DD MMM,YYYY')}</Text>}
       />
 
     </View>

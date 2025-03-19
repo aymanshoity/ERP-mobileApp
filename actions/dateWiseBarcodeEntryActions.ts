@@ -28,10 +28,10 @@ type barcodeEntryReportProps = {
 
 export const getFilteredEntry = async ({ productEntryReport }: barcodeEntryReportProps) => {
    const { keyward, location, start, end, category, marchand, page_size, pageno } = productEntryReport;
-   console.log(productEntryReport)
+  
    try {
-      // product/productentryledger/?start=&end=&page=1&page_size=100000000&ProductLocation__Warehouse__id=&ProductLocation__ProductDetails__Merchandiser__id=&ProductLocation__ProductDetails__Category__id=&keyword=C120
-      const response = await Axios.get(`/api/product/productentryledger/?start=${start}&end=${end}&page=${pageno}=&page_size=100000000&ProductLocation__Warehouse__id=${location}&ProductLocation__ProductDetails__Merchandiser__id=${marchand}&ProductLocation__ProductDetails__Category__id=${category}&keyword={keyward}`, getConfig());
+       console.log(productEntryReport)
+      const response = await Axios.get(`/api/product/productentryledger/?start=${start}&end=${end}&page=${pageno}&page_size=${page_size}&ProductLocation__Warehouse__id=${location}&ProductLocation__ProductDetails__Merchandiser__id=${marchand}&ProductLocation__ProductDetails__Category__id=${category}&keyword=${keyward}`, getConfig());
       console.log(response.data);
       if (response?.status === 200) {
 

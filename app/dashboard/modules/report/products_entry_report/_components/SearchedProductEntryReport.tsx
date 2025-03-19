@@ -16,13 +16,13 @@ interface SearchedProductEntryReportProps {
 const SearchedProductEntryReport = ({ route }: SearchedProductEntryReportProps) => {
   const { searchedReport } = route.params || {}
   const { searchReport } = route.params || {}
-  console.log('hb');
-  console.log(searchedReport)
+  // console.log('hb');
+  // console.log(searchedReport)
 
 
   return (
-    <View className='pb-[200px]'>
-      {/* {searchedReport?.results.length == 0 &&
+    <View className='pb-[200px] flex-1'>
+      {searchedReport?.results.length == 0 &&
         <View className='flex-1 justify-center items-center  '>
           <Icon name='files-o' color='#D1D5DB' size={64} />
           <Text className='text-[#D1D5DB]'>No Data</Text>
@@ -32,7 +32,7 @@ const SearchedProductEntryReport = ({ route }: SearchedProductEntryReportProps) 
         <RenderProductEntryCard pageDetails={searchReport} data={searchedReport} />
       </>
 
-      } */}
+      }
 
 
     </View>
