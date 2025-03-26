@@ -77,11 +77,11 @@ const ScannedProduct = ({ route }: SearchedStockReportProps) => {
 
   return (
 
-    <View className="text-[#635757]">
+    <View className="text-[#635757] h-full pb-[250px]">
 
       {/* <Slider/> */}
 
-      <FlatList
+      {/* <FlatList
         data={imageData}
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -100,8 +100,8 @@ const ScannedProduct = ({ route }: SearchedStockReportProps) => {
         }
         pagingEnabled
         bounces={false}
-      />
-      <FlatList className='mt-5 border  h-fit'
+      /> */}
+      <FlatList className='my-20  h-fit'
         nestedScrollEnabled
         showsVerticalScrollIndicator
         data={stockData}
@@ -111,7 +111,7 @@ const ScannedProduct = ({ route }: SearchedStockReportProps) => {
             return <TouchableOpacity className='bg-zinc-200 border-b border-zinc-400 w-full  p-5'>
               <View className='flex flex-row justify-between items-center'><Text className=' font-bold'>{item?.title}</Text><Text className=' font-semibold'>Qty. {item?.quantity}</Text></View>
               <View className='flex flex-row  justify-between items-baseline'><Text className='font-semibold  '>{item?.parent_category} / <Text className='text-lg font-semibold'>{item?.category}</Text></Text><Text className=' font-semibold'>{item?.selling_price} BDT.</Text></View>
-              <View className='flex flex-row  items-center'><Text className='font-semibold  text-green-500'>{item?.Warehouse_name}</Text></View>
+              <View className='flex flex-row  items-center'><Text className='font-semibold  text-red-500'>{item?.Warehouse_name}</Text></View>
               <View className='flex flex-row justify-between items-center'><Text className=''>Size: {item?.Attribute_details}</Text></View>
 
             </TouchableOpacity>
