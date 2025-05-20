@@ -61,8 +61,8 @@ const LoginPage = () => {
 
                   render={({ field: { onChange, onBlur, value } }) => (
                     <TextInput
-                      defaultValue='admin@theicthub.com'
-                      placeholder='Enter your email'
+                      keyboardType='email-address'
+                      placeholder='admin@theicthub.com'
                       className='bg-white w-full p-2 rounded-sm'
                       onChangeText={onChange}
                       onBlur={onBlur}
@@ -95,8 +95,7 @@ const LoginPage = () => {
                     <View className='flex flex-row items-center'>
                       <TextInput
                         className='bg-white p-2 flex-1 rounded-sm'
-                        defaultValue='admin@theicthub'
-                        placeholder='Enter your password'
+                        placeholder='admin@theicthub'
                         keyboardType='default'
                         secureTextEntry={!isPasswordVisible}
                         onChangeText={onChange}
